@@ -19,7 +19,9 @@ const allowedOrigins = [
   'http://localhost:5173',  // Development
   'https://sf230pr9-5173.uks1.devtunnels.ms', // Development
   'https://pideturno.ceet.org.es',      // Production
-  'https://www.pideturno.ceet.org.es'   // Production with www
+  'https://www.pideturno.ceet.org.es',   // Production with www
+  'https://pideturno.ceet.org.es/',      // Production /
+  'https://www.pideturno.ceet.org.es/'   // Production with www /
 ];
 
 const corsOptions = {
