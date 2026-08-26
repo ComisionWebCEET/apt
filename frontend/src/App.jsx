@@ -1,19 +1,15 @@
-import { useState, useQuery } from "react";
+import { useQuery } from "react";
 import { useAuth } from "./config/Auth";
-import { io } from "socket.io-client";
 import { Routes, Route, Navigate } from "react-router-dom";
+
 import Login from "./views/Login";
 import Estrado from "./pages/Estrado";
 import Admin from "./views/Admin";
 import Public from "./views/Public";
 import "./index.css";
 
-const url = import.meta.env.DEV ? "http://localhost:8080" : "/";
-const socket = io(url);
-
 export default function App() {
   const { account, setAccount } = useAuth();
-  const [cargando, setCargando] = useState(false);
 
   useQuery(() => {
     async function fetchData() {
@@ -38,7 +34,7 @@ export default function App() {
     fetchData();
   });
 
-  if (cargando) {
+/*   if (cargando) {
     return (
       <div className="flex justify-center items-center w-screen h-screen">
         <div className="relative flex justify-center items-center w-24 h-24">
@@ -61,7 +57,7 @@ export default function App() {
         </div>
       </div>
     );
-  }
+  } */
 
   return (
     <Routes>
