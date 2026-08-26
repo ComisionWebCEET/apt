@@ -133,7 +133,7 @@ export default function Estrado() {
                   cy="100"
                   r={radio}
                   fill="none"
-                  className="stroke-ceet transition-colors transition-opacity transition-transform duration-500 ease-linear"
+                  className="stroke-ceet transition-colors duration-500 ease-linear"
                   strokeWidth="12"
                   strokeLinecap="round"
                   strokeDasharray={circunferencia}

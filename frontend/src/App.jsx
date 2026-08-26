@@ -1,4 +1,4 @@
-import { useState, useEffect, useQuery } from "react";
+import { useState, useQuery } from "react";
 import { useAuth } from "./config/Auth";
 import { io } from "socket.io-client";
 import { Routes, Route, Navigate } from "react-router-dom";
@@ -13,7 +13,7 @@ const socket = io(url);
 
 export default function App() {
   const { account, setAccount } = useAuth();
-  const [cargando, setCargando] = useState(true);
+  const [cargando, setCargando] = useState(false);
 
   useQuery(() => {
     async function fetchData() {
