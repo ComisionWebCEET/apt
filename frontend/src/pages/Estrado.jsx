@@ -10,8 +10,8 @@ const formatTime = (seconds) => {
 
 export default function Estrado() {
   const { account, setAccount } = useAuth();
-  const [conectado, setConectado] = useRef(false);
-
+/*   const [conectado, setConectado] = useRef(false);
+ */
   const [asamblea, setAsamblea] = useState({
     turnos: [],
     historial: [],
@@ -62,8 +62,8 @@ export default function Estrado() {
   useEffect(() => {
     socket.on("estadoActualizado", (estado) => {
       setAsamblea(estado);
-      setConectado(true);
-    });
+/*       conectado.current = true;
+ */    });
 
     socket.on("tiempo", (t) => setTiempo(t));
 

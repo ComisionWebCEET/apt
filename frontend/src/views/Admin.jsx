@@ -66,9 +66,11 @@ export default function Admin() {
   const nombre = useRef("");
   const delegacion = useRef("");
   const [minutos, setMinutos] = useState(3);
+  
+  const baseUrl = import.meta.env.DEV ? "http://localhost:8080" : "https://api.pideturno.ceet.org.es";
 
-  const conectado = useRef(false);
-
+/*   const conectado = useRef(false);
+ */
   const [asamblea, setAsamblea] = useState({
     turnos: [],
     historial: [],
@@ -128,8 +130,8 @@ export default function Admin() {
   useEffect(() => {
     socket.on("estadoActualizado", (estado) => {
       setAsamblea(estado);
-      conectado.current = true;
-    });
+/*       conectado.current = true;
+ */    });
 
     socket.on("tiempo", (t) => setTiempo(t));
 
@@ -240,7 +242,8 @@ export default function Admin() {
     e.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:8080/api/logout", {
+      const url = `${baseUrl}/api/login`;
+      const response = await fetch(url, {
         method: "POST",
         credentials: "include"
       });

@@ -1,5 +1,6 @@
-import { useQuery } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "./config/Auth";
+import { socket } from "./config/socket";
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "./views/Login";
@@ -10,11 +11,13 @@ import "./index.css";
 
 export default function App() {
   const { account, setAccount } = useAuth();
+  const [ conectado, setConectado] = useState(false);
+  const baseUrl = import.meta.env.DEV ? "http://localhost:8080" : "https://api.pideturno.ceet.org.es";
 
-  useQuery(() => {
+  useEffect(() => {
     async function fetchData() {
       try {
-        const response = await fetch("http://localhost:8080/api/verificar", {
+        const response = await fetch(baseUrl, {
           method: "GET",
           headers: { "Content-Type": "application/json" },
           credentials: "include",
@@ -32,9 +35,17 @@ export default function App() {
     }
 
     fetchData();
-  });
 
-/*   if (cargando) {
+    socket.on("estadoActualizado", () => {
+      setConectado(true);
+    });
+  
+    return () => {
+      socket.off("estadoActualizado");
+    };
+  }, []);
+
+  if (!conectado) {
     return (
       <div className="flex justify-center items-center w-screen h-screen">
         <div className="relative flex justify-center items-center w-24 h-24">
@@ -57,7 +68,7 @@ export default function App() {
         </div>
       </div>
     );
-  } */
+  }
 
   return (
     <Routes>

@@ -12,6 +12,8 @@ export default function Login() {
   const [nombre, setNombre] = useState("");
   const [delegacion, setDelegacion] = useState("");
 
+  const baseUrl = import.meta.env.DEV ? "http://localhost:8080" : "https://api.pideturno.ceet.org.es";
+
   const navigate = useNavigate();
   const handleGoToPage = () => {
     alert("Esta modalidad no está optimizada para dispositivos móviles :< ¡Próximamente!");
@@ -32,7 +34,8 @@ export default function Login() {
     };
 
     try {
-      const response = await fetch("http://localhost:8080/api/login", {
+      const url = `${baseUrl}/api/login`;
+      const response = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
@@ -63,7 +66,8 @@ export default function Login() {
     };
 
     try {
-      const response = await fetch("http://localhost:8080/api/login", {
+      const url = `${baseUrl}/api/login`;
+      const response = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
