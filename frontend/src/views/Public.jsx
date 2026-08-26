@@ -171,7 +171,7 @@ export default function Public() {
     e.preventDefault();
 
     try {
-      const url = `${baseUrl}/api/login`;
+      const url = `${baseUrl}/api/logout`;
       const response = await fetch(url, {
         method: "POST",
         credentials: "include"
