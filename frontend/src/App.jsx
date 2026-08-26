@@ -15,9 +15,10 @@ export default function App() {
   const baseUrl = import.meta.env.DEV ? "http://localhost:8080" : "https://api.pideturno.ceet.org.es";
 
   useEffect(() => {
+    const url = `${baseUrl}/api/verificar`;
     async function fetchData() {
       try {
-        const response = await fetch(baseUrl, {
+        const response = await fetch(url, {
           method: "GET",
           headers: { "Content-Type": "application/json" },
           credentials: "include",
