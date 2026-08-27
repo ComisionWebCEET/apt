@@ -97,8 +97,8 @@ app.post("/api/login", async (req, res) => {
 
       res.cookie("ceettoken", token, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "strict",
+        secure: true,
+        sameSite: "none",
         maxAge: 12 * 60 * 60 * 1000,
       });
 
