@@ -51,7 +51,7 @@ export default function Public() {
     ) {
       turnosActivos.push(
         <div
-          className="grid grid-cols-4 gap-3 w-full h-10 justify-between items-center"
+          className="grid grid-cols-7 gap-3 w-full h-10 justify-between items-center"
           key={turnoActual.id}
         >
           <div className="h-full flex flex-col justify-center items-center font-semibold bg-ceet text-white border border-ceet col-span-1 rounded-sm">
@@ -83,7 +83,7 @@ export default function Public() {
     } else if (!turnoActual.hablando && !turnoActual.ejecutado) {
       turnosActivos.push(
         <div
-          className="grid grid-cols-4 gap-3 w-full h-10 justify-between items-center"
+          className="grid grid-cols-7 gap-3 w-full h-10 justify-between items-center"
           key={turnoActual.id}
         >
           <div className="h-full flex flex-col justify-center items-center font-semibold bg-ceet text-white border border-ceet col-span-1 rounded-sm">
@@ -102,13 +102,6 @@ export default function Public() {
           <div className="h-full flex flex-col justify-center items-center font-ceet text-ceet border border-ceet col-span-3">
             {turnoActual.intervencion}
           </div>{" "}
-          <button
-            className="border border-red-800 font-ceet text-red-800 h-full col-span-1"
-            type="button"
-            onClick={() => cortarTurno(turnoActual)}
-          >
-            Cortar turno
-          </button>
         </div>,
       );
       turnosIndex++;

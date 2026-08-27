@@ -89,7 +89,7 @@ export default function Admin() {
 
     if (!turnoActual.hablando && !turnoActual.ejecutado) {
       turnosActivos.push(
-        <div className="flex flex-row w-full gap-1" key={turno.id}>
+        <div className="flex flex-row w-full gap-1" key={turnoActual.id}>
               <div className="grid grid-cols-8 gap-3 w-full h-10 justify-between items-center">
                 <div className="h-full flex flex-col justify-center items-center font-semibold bg-ceet text-white border border-ceet col-span-1">
                   {turnosIndex}.
