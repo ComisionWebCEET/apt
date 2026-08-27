@@ -17,8 +17,8 @@ export default function ModalTema({
 }) {
   
   const inputStyles = "w-full px-3 py-2 border border-ceet rounded-md text-ceet font-ceet focus:outline-none focus:ring-2 focus:ring-ceet/50";
-  const btnSecundarioStyles = "px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors";
-  const btnPrimarioStyles = "px-4 py-2 text-sm font-medium text-white bg-ceet rounded-md hover:bg-ceet/90 transition-colors";
+  const btnSecundarioStyles = "px-4 py-2 text-sm text-ceet font-ceet font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors";
+  const btnPrimarioStyles = "px-4 py-2 text-sm font-medium font-ceet text-white bg-ceet rounded-md hover:bg-ceet/90 transition-colors";
   const btnAccionStyles = "p-2 text-sm font-ceet text-ceet bg-white border border-ceet rounded-md hover:bg-ceet hover:text-white transition-colors flex items-center justify-center text-center h-full";
 
   return (
@@ -42,7 +42,7 @@ export default function ModalTema({
               </div>
 
               <div className="flex flex-col gap-1">
-                <label htmlFor="tema" className="text-sm font-medium text-gray-700">
+                <label htmlFor="tema" className="text-sm font-medium font-ceet text-ceet">
                   Escribe o selecciona el tema
                 </label>
                 <input
@@ -88,7 +88,7 @@ export default function ModalTema({
               </Dialog.Title>
 
               <div className="flex flex-col gap-1">
-                <label htmlFor="min" className="text-sm font-medium text-gray-700">
+                <label htmlFor="min" className="text-sm font-medium font-ceet text-ceet">
                   Selecciona los minutos:
                 </label>
                 <select id="min" className={inputStyles} onChange={(e) => setMinutos(e.target.value)}>
@@ -126,7 +126,7 @@ export default function ModalTema({
               </Dialog.Title>
 
               <div className="flex flex-col gap-1">
-                <label htmlFor="representante" className="text-sm font-medium text-gray-700">
+                <label htmlFor="representante" className="text-sm font-medium font-ceet text-ceet">
                   Nombre del representante
                 </label>
                 <input
@@ -145,7 +145,7 @@ export default function ModalTema({
               </div>
 
               <div className="flex flex-col gap-1">
-                <label className="text-sm font-medium text-gray-700">
+                <label className="text-sm font-medium font-ceet text-ceet">
                   Duración del turno:
                 </label>
                 <select
