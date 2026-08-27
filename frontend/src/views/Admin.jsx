@@ -194,7 +194,7 @@ export default function Admin() {
     e.preventDefault();
 
     socket.emit("cambiarTiempo", {
-      minutos: minutos,
+      minutos: minutos === "null" ? null : Number(minutos),
     });
 
     setMinutos(0);
@@ -208,8 +208,9 @@ export default function Admin() {
   };
 
   const agregarTurno = (intervencion) => {
-    if (!nombre.trim() || !delegacion.trim())
+    if (!nombre.current || !delegacion.current || !nombre.current.trim() || !delegacion.current.trim()) {
       return alert("Falta nombre o delegación");
+    }
 
     const prioridades = {
       "Punto de orden": 6,
@@ -217,16 +218,16 @@ export default function Admin() {
       "Punto de información": 4,
       "Respuesta por alusión directa": 3,
       "Respuesta normal": 2,
-      Intervención: 1,
+      "Intervención": 1,
     };
 
     socket.emit("agregarTurno", {
       tema: tema,
-      nombre: nombre,
-      delegacion: delegacion,
+      nombre: nombre.current,
+      delegacion: delegacion.current,
       intervencion: intervencion,
       prioridad: prioridades[intervencion],
-      minutos: minutos,
+      minutos: minutos === "null" ? null : Number(minutos),
       solicitud: false,
       hablando: false,
       ejecutado: false,
@@ -235,6 +236,8 @@ export default function Admin() {
     
     nombre.current = "";
     delegacion.current = "";
+
+    toggleOpen("turnoManual");
   };
 
   const cerrarSesion = async (e) => {
