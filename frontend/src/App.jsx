@@ -15,6 +15,9 @@ export default function App() {
   const baseUrl = import.meta.env.DEV ? "http://localhost:8080" : "https://api.pideturno.ceet.org.es";
 
   useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
     const url = `${baseUrl}/api/verificar`;
     async function fetchData() {
       try {
@@ -22,6 +25,7 @@ export default function App() {
           method: "GET",
           headers: { "Content-Type": "application/json" },
           credentials: "include",
+          signal: signal,
         });
 
         if (response.ok) {
@@ -31,7 +35,9 @@ export default function App() {
           alert("Debes volver a iniciar sesión");
         }
       } catch (error) {
-        console.error("Error al iniciar sesión:", error);
+        if (error.name !== "AbortError") {
+          console.error("Error al iniciar sesión:", error);
+        }
       }
     }
 
@@ -42,9 +48,10 @@ export default function App() {
     });
   
     return () => {
+      controller.abort();
       socket.off("estadoActualizado");
     };
-  }, []);
+  }, [baseUrl, setAccount]);
 
   if (!conectado) {
     return (

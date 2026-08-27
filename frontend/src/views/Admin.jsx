@@ -91,24 +91,24 @@ export default function Admin() {
       turnosActivos.push(
         <div className="flex flex-row w-full gap-1" key={turnoActual.id}>
               <div className="grid grid-cols-8 gap-3 w-full h-10 justify-between items-center">
-                <div className="h-full flex flex-col justify-center items-center font-semibold bg-ceet text-white border border-ceet col-span-1">
+                <div className="h-full flex flex-col justify-center items-center font-semibold bg-ceet text-white border border-ceet col-span-1 rounded-sm">
                   {turnosIndex}.
                 </div>
-                <div className="h-full flex flex-col justify-center items-center font-ceet text-ceet font-bold border border-ceet col-span-2">
+                <div className="h-full flex flex-col justify-center items-center font-ceet text-ceet font-bold border border-ceet col-span-2 rounded-sm">
                   {turnoActual.nombre} - {turnoActual.delegacion}
                 </div>
-                <div className="h-full flex flex-col justify-center items-center font-ceet text-ceet border border-ceet col-span-3">
+                <div className="h-full flex flex-col justify-center items-center font-ceet text-ceet border border-ceet col-span-3 rounded-sm">
                   {turnoActual.intervencion}
                 </div>
                 <button
-                  className="border border-ceet font-ceet text-black h-full col-span-1"
+                  className="border border-ceet font-ceet text-black h-full col-span-1 rounded-sm"
                   type="button"
                   onClick={() => socket.emit("darPalabra", turnoActual.id)}
                 >
                   Dar la palabra
                 </button>
                 <button
-                  className="border border-red-800 font-ceet text-red-800 h-full col-span-1"
+                  className="border border-red-800 font-ceet text-red-800 h-full col-span-1 rounded-sm"
                   type="button"
                   onClick={() => socket.emit("eliminarTurno", turnoActual.id)}
                 >

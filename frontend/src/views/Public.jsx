@@ -60,18 +60,18 @@ export default function Public() {
           <div className="h-full flex flex-col justify-center items-center font-ceet text-ceet font-bold border border-ceet col-span-2 bg-white rounded-sm">
             {turnoActual.nombre} - {turnoActual.delegacion}
           </div>
-          <div className="h-full flex items-center justify-center col-span-1">
+          <div className="h-full flex items-center justify-center col-span-1 border border-ceet rounded-sm">
             <img
               src={turnoActual.icono}
               alt={turnoActual.intervencion}
               className="w-6 h-6 object-contain"
             />
           </div>
-          <div className="h-full flex flex-col justify-center items-center font-ceet text-ceet border border-ceet col-span-2">
+          <div className="h-full flex flex-col justify-center items-center font-ceet text-ceet border border-ceet col-span-2 rounded-sm">
             {turnoActual.intervencion}
           </div>
           <button
-            className="border border-red-800 font-ceet text-red-800 h-full col-span-1"
+            className="border border-red-800 font-ceet text-red-800 h-full col-span-1 rounded-sm"
             type="button"
             onClick={() => cortarTurno(turnoActual)}
           >
@@ -92,14 +92,14 @@ export default function Public() {
           <div className="h-full flex flex-col justify-center items-center font-ceet text-ceet font-bold border border-ceet col-span-2 bg-white rounded-sm">
             {turnoActual.nombre} - {turnoActual.delegacion}
           </div>
-          <div className="h-full flex items-center justify-center col-span-1">
+          <div className="h-full flex items-center justify-center col-span-1 border border-ceet rounded-sm">
             <img
               src={turnoActual.icono}
               alt={turnoActual.intervencion}
               className="w-6 h-6 object-contain"
             />
           </div>
-          <div className="h-full flex flex-col justify-center items-center font-ceet text-ceet border border-ceet col-span-3">
+          <div className="h-full flex flex-col justify-center items-center font-ceet text-ceet border border-ceet col-span-3 rounded-sm">
             {turnoActual.intervencion}
           </div>{" "}
         </div>,
