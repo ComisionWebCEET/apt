@@ -19,7 +19,8 @@ export default function Login() {
   const [busqueda, setBusqueda] = useState("");
   const [mostrarSocios, setMostrarSocios] = useState(false);
 
-  const inputStyles = "h-9 px-3 border border-ceet w-full text-ceet font-ceet text-center rounded-md focus:outline-none focus:ring-2 focus:ring-ceet/50";
+  const inputStyles =
+    "h-9 px-3 border border-ceet w-full text-ceet font-ceet text-center rounded-md focus:outline-none focus:ring-2 focus:ring-ceet/50";
 
   const socios = [
     "CE-CUMe-UEx",
@@ -97,12 +98,12 @@ export default function Login() {
     if (password.trim() === "") return;
 
     const payload = {
-      nombre: null,
-      delegacion: null,
-      admin: true,
-      usuario: usuarioTemp,
-      password: password,
-    };
+        nombre: null,
+        delegacion: null,
+        admin: true,
+        usuario: usuarioTemp,
+        password: password,
+      };
 
     try {
       const url = `${baseUrl}/api/login`;
@@ -112,7 +113,7 @@ export default function Login() {
         body: JSON.stringify(payload),
         credentials: "include",
       });
-
+      
       if (response.ok) {
         const datos = await response.json();
         setAccount(datos.userData);

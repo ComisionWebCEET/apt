@@ -134,19 +134,14 @@ export default function Public() {
     const prioridades = {
       "Punto de orden": { prioridad: 6, icono: "/fr_apunteTecnico.png" },
       "Apunte técnico": { prioridad: 5, icono: "/fr_apunteTecnico.png" },
-      "Punto de información": {
-        prioridad: 4,
-        icono: "/fr_puntoInformacion.png",
-      },
-      "Respuesta por alusión directa": {
-        prioridad: 3,
-        icono: "/fr_respuestaDirecta.png",
-      },
+      "Punto de información": { prioridad: 4, icono: "/fr_puntoInformacion.png" },
+      "Respuesta por alusión directa": { prioridad: 3, icono: "/fr_respuestaDirecta.png" },
       "Respuesta normal": { prioridad: 2, icono: "/fr_respuestaDirecta.png" },
-      Intervención: { prioridad: 1, icono: "/fr_intervencionSimple.png" },
+      "Intervención": { prioridad: 1, icono: "/fr_intervencionSimple.png" },
     };
 
     socket.emit("pedirTurno", {
+      tema: asamblea.tema,
       nombre: account.nombre,
       delegacion: account.delegacion,
       intervencion: intervencion,

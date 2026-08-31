@@ -51,7 +51,7 @@ const driverObj = driver({
     { element: '#botonCerralAbrilTurno', popover: { title: 'Abril o Cerral', description: 'Con este botón puedes cerrar turnos para evitar que los representantes puedan solicitar intervención; o, al contrario, abrirlos para empezar la conversación.', side: "bottom", align: 'start'}},
     { element: '#turnoAbiertoCerrado', popover: { title: 'Estado del turno', description: 'Aquí podrás ver si el turno actual está abierto o cerrado', side: "bottom", align: 'start'}},
     { element: '#botonExportarHistorial', popover: { title: 'El punto final a la Asamblea', description: 'Cuando ya se hayan tratado todos los puntos del ODD, podrás exportar el historial para descargar un Excel con la intervención de todos los representantes, el tema que se trató, el tipo de intervención, su duración y la hora. ¡Adelante, puedes descargarlo una copia para ver su formato!', side: "bottom", align: 'start'}},
-    { element: '#botonTutorial', popover: { title: 'Fin', description: 'Esto es todo! Si quieres volver a ver el "tour" de APT, dale a este botón. ¡Mucha suerte y espero que la aplicación te sea de mucha ayuda! :D', side: "bottom", align: 'start', disableButtons: ['next']}},
+    { element: '#botonTutorial', popover: { title: 'Fin', description: 'Esto es todo! Si quieres volver a ver el "tour" de APT, dale a este botón. ¡Mucha suerte y espero que la aplicación te sea de mucha ayuda! :D', side: "bottom", align: 'start', showButtons: ['previous', 'close'],}},
   ]
 }
 );
@@ -218,7 +218,7 @@ export default function Admin() {
         Tema: item.tema || "",
         Intervención: item.intervencion || "",
         Minutos: item.minutos || 0,
-        "Fecha/Hora de Petición": item.tiempo_peticion || "",
+        "Fecha/Hora de Petición": item.tiempo_peticion ? new Date(item.tiempo_peticion).toLocaleString("es-ES") : "",
       }));
 
       const worksheet = XLSX.utils.json_to_sheet(datosExcel);

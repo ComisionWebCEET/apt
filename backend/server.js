@@ -74,6 +74,7 @@ app.post("/api/login", async (req, res) => {
 
     try {
       connection = await pool.getConnection();
+      let userData;
 
       if (admin) {
         const [sql] = await connection.query(
@@ -84,16 +85,24 @@ app.post("/api/login", async (req, res) => {
         if (sql.length === 0 || password !== sql[0].password) {
           return res.status(401).json({ error: "Usuario o contraseña inválidas" });
         }
+
+        userData = { 
+          nombre: sql[0].nombre,
+          delegacion: sql[0].delegacion,
+          admin: true
+        };
+
       } 
       else {
         await connection.query(
           "INSERT INTO usuarios (nombre, delegacion, admin) VALUES (?, ?, ?)",
           [nombre, delegacion, false],
         );
-      }
 
-      const userData = { nombre, delegacion, admin: admin || false };
-      const token = jwt.sign(userData, process.env.JWT_KEY, { expiresIn: "12h" });
+        userData = { nombre, delegacion, admin: false };
+      }
+      
+      const token = jwt.sign(userData, process.env.JWT_KEY, { expiresIn: "16h" });
 
       res.cookie("ceettoken", token, {
         httpOnly: true,
@@ -152,6 +161,7 @@ io.on("connection", async (socket) => {
 
       const turnos = turnosDB.map((item) => ({
         id: item.id,
+        tema: item.tema,
         nombre: item.nombre,
         delegacion: item.delegacion,
         intervencion: item.intervencion,
@@ -281,11 +291,11 @@ io.on("connection", async (socket) => {
     try {
       connection = await pool.getConnection();
       await connection.query(
-        "INSERT INTO turnos (nombre, delegacion, tema, intervencion, prioridad, minutos, solicitud, hablando) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO turnos (tema, nombre, delegacion, intervencion, prioridad, minutos, solicitud, hablando) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
         [
+          datos.tema,
           datos.nombre,
           datos.delegacion,
-          datos.tema,
           datos.intervencion,
           datos.prioridad,
           datos.minutos,
@@ -307,8 +317,9 @@ io.on("connection", async (socket) => {
     try {
       connection = await pool.getConnection();
       await connection.query(
-        "INSERT INTO turnos (nombre, delegacion, intervencion, prioridad, minutos, icono, solicitud, hablando) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO turnos (tema, nombre, delegacion, intervencion, prioridad, minutos, icono, solicitud, hablando, ejecutado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         [
+          datos.tema,
           datos.nombre,
           datos.delegacion,
           datos.intervencion,
@@ -317,6 +328,7 @@ io.on("connection", async (socket) => {
           datos.icono,
           datos.solicitud,
           datos.hablando,
+          datos.ejecutado
         ],
       );
       await update();
