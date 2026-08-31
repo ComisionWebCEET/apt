@@ -19,7 +19,7 @@ const driverObj = driver({
   showButtons: ['next', 'previous', 'close'],
   nextBtnText: 'Siguiente',
   prevBtnText: 'Anterior',
-  doneBtnText: 'Terminar tutorial',
+  doneBtnText: 'Terminar',
   steps: [
     { popover: { title: '¡Bienvenido/a!', description: 'Este es el panel del admin! Tu función será orquestrar las asambleas y asegurarse de que todo funciona correctamente. Enseguida veremos las funcionalidades, pero primero te enseñaré la estructura de la página!', side: "left", align: 'start' }},
     { element: '#elemTemaActual', popover: { title: 'Tema Actual', description: 'Los asamblearios podrán ver cuál es el tema actual que se está tratando, así como descargar la documentación asociada en caso de que esté disponible.', side: "bottom", align: 'start'}},

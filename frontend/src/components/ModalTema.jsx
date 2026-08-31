@@ -29,6 +29,7 @@ export default function ModalTema({
     "p-2 text-sm font-ceet text-ceet bg-white border border-ceet rounded-md hover:bg-ceet hover:text-white transition-colors flex items-center justify-center text-center h-full";
 
   const [busqueda, setBusqueda] = useState("");
+  const [mostrarTemas, setMostrarTemas] = useState(false);
   const [mostrarSocios, setMostrarSocios] = useState(false);
 
   return (
@@ -64,20 +65,47 @@ export default function ModalTema({
                 >
                   Escribe o selecciona el tema
                 </label>
-                <input
-                  id="tema"
-                  type="text"
-                  list="listaTemas"
-                  value={tema}
-                  className={inputStyles}
-                  onChange={(e) => setTema(e.target.value)}
-                  placeholder="Ej: 1. Aprobación del Orden del Día."
-                />
-                <datalist id="listaTemas">
-                  {odd.map((t) => (
-                    <option key={t.id} value={t} />
-                  ))}
-                </datalist>
+                <div className="relative">
+                  <input
+                    id="tema"
+                    type="text"
+                    value={tema}
+                    onChange={(e) => {
+                      setBusqueda(e.target.value);
+                      setDelegacionRef(e.target.value);
+                      setMostrarTemas(true);
+                    }}
+                    onFocus={() => setMostrarTemas(true)}
+                    onBlur={() =>
+                      setTimeout(() => setMostrarTemas(false), 200)
+                    }
+                    placeholder="Ej: 1. Aprobación del Orden del Día."
+                    className={inputStyles}
+                    autoComplete="off"
+                  />
+                  {mostrarTemas && (
+                    <ul className="absolute z-10 w-full mt-1 bg-white border border-ceet rounded-md shadow-lg max-h-48 overflow-y-auto">
+                      {odd
+                        .filter((s) =>
+                          s.toLowerCase().includes(busqueda.toLowerCase()),
+                        )
+                        .map((s, index) => (
+                          <li
+                            key={index}
+                            className="px-3 py-2 cursor-pointer text-sm font-ceet text-gray-700 hover:bg-ceet hover:text-white transition-colors"
+                            onClick={() => {
+                              setBusqueda(s);
+                              setTema(s);
+                              cambiarTema(s);
+                              setMostrarTemas(false);
+                            }}
+                          >
+                            {s}
+                          </li>
+                        ))}
+                    </ul>
+                  )}
+                </div>
               </div>
 
               <div className="flex justify-end gap-3 mt-4">
