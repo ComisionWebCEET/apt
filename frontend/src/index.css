@@ -40,3 +40,6 @@
     opacity: 0;
   }
 }
+:root {
+  --driver-popover-font-family: "Montserrat", sans-serif;
+}

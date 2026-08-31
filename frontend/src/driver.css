@@ -1,0 +1,75 @@
+.driver-popover.driverjs-theme {
+  background-color: #0088ff;
+  color: #ffffff;
+  padding: 24px !important; 
+}
+
+.driver-popover.driverjs-theme .driver-popover-title {
+  font-size: 22px !important;
+}
+
+.driver-popover.driverjs-theme .driver-popover-title,
+.driver-popover.driverjs-theme .driver-popover-description,
+.driver-popover.driverjs-theme .driver-popover-progress-text {
+  color: #ffffff;
+}
+
+.driver-popover.driverjs-theme .driver-popover-description {
+font-size: 16px !important;
+  line-height: 1.5 !important;
+  color: #ffffff;
+  margin-bottom: 24px !important;
+}
+
+.driver-popover.driverjs-theme .driver-popover-navigation-btns {
+  background-color: transparent !important;
+  display: flex !important;
+  gap: 8px !important;}
+
+.driver-popover.driverjs-theme .driver-popover-navigation-btns button {
+  flex: initial !important;
+  text-align: center !important;
+  background-color: #ffffff !important;
+  color: #0088ff !important;
+  text-shadow: none !important;
+  font-size: 13px !important;
+  padding: 6px 12px !important;
+  border-radius: 6px !important;
+}
+
+.driver-popover.driverjs-theme .driver-popover-navigation-btns button:hover {
+  background-color: #e3f2ff !important;
+  color: #0088ff !important;
+}
+
+.driver-popover.driverjs-theme .driver-popover-close-btn {
+  color: #ffffff;
+}
+
+.driver-popover.driverjs-theme .driver-popover-arrow-side-left.driver-popover-arrow {
+  border-left-color: #0088ff;
+}
+
+.driver-popover.driverjs-theme .driver-popover-arrow-side-right.driver-popover-arrow {
+  border-right-color: #0088ff;
+}
+
+.driver-popover.driverjs-theme .driver-popover-arrow-side-top.driver-popover-arrow {
+  border-top-color: #0088ff;
+}
+
+.driver-popover.driverjs-theme .driver-popover-arrow-side-bottom.driver-popover-arrow {
+  border-bottom-color: #0088ff;
+}
+
+.driver-popover.driverjs-theme .driver-popover-progress-text {
+  font-size: 14px !important;
+  color: #ffffff;
+  margin: 0 !important;
+}
+
+.driver-popover.driverjs-theme .driver-popover-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}

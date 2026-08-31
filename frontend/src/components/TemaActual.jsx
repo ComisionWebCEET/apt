@@ -1,6 +1,6 @@
 export default function TemaActual({ asamblea }) {
   return (
-    <div className="w-full py-4 flex flex-col justify-center overflow-hidden px-4 rounded-md">
+    <div id="elemTemaActual" className="w-full py-4 flex flex-col justify-center overflow-hidden px-4 rounded-md">
       <div className="py-4 bg-ceet text-white rounded-md">
         <h2 className="gap-2 text-white font-ceet pl-4">Tema actual</h2>
         <div className="w-full overflow-hidden mt-1 @container gap-2">
@@ -13,6 +13,7 @@ export default function TemaActual({ asamblea }) {
         <a
           className="py-2 text-ceet font-ceet pl-4 hover:underline"
           href={asamblea.archivo}
+          target="_blank"
           download
         >
           Descargar la documentación de este punto

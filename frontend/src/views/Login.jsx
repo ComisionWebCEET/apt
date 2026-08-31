@@ -12,18 +12,56 @@ export default function Login() {
   const [nombre, setNombre] = useState("");
   const [delegacion, setDelegacion] = useState("");
 
-  const baseUrl = import.meta.env.DEV ? "http://localhost:8080" : "https://api.pideturno.ceet.org.es";
+  const baseUrl = import.meta.env.DEV
+    ? "http://localhost:8080"
+    : "https://api.pideturno.ceet.org.es";
+
+  const [busqueda, setBusqueda] = useState("");
+  const [mostrarSocios, setMostrarSocios] = useState(false);
+
+  const inputStyles = "h-9 px-3 border border-ceet w-full text-ceet font-ceet text-center rounded-md focus:outline-none focus:ring-2 focus:ring-ceet/50";
+
+  const socios = [
+    "CE-CUMe-UEx",
+    "CE-EINA-UniZar",
+    "CE-EI-UPF",
+    "CE-EPCC-UEx",
+    "CE-EPS-UAM",
+    "DA-ETSIIT-UC",
+    "DA-ETSIT-UVA",
+    "DAT-ETSETB-UPC",
+    "DAT-ETSIT-UPM",
+    "DE-CG-UPV",
+    "DE-EIF-URJC",
+    "DE-EPC-UCLM",
+    "DE-EPSE-UMH",
+    "DE-EPS-UAH",
+    "DE-EPS-UC3M",
+    "DE-EPS-UPSCEU",
+    "DE-ETSIT-UPCT",
+    "DE-ETSIT-UPV",
+    "DE-ETSI-US",
+    "DEIIT-ETSIIT-UGR",
+    "DEIT-EET-UVigo",
+    "DET-EITE-ULPGC",
+    "DET-ETSIT-UMA",
+    "JE-EPSL-UJA",
+  ];
 
   const navigate = useNavigate();
+
   const handleGoToPage = () => {
-    alert("Esta modalidad no está optimizada para dispositivos móviles :< ¡Próximamente!");
-    navigate("/estrado")
+    alert(
+      "Esta modalidad no está optimizada para dispositivos móviles :< ¡Próximamente!",
+    );
+    navigate("/estrado");
   };
 
   const enviarPublic = async (e) => {
     e.preventDefault();
-    if (nombre.trim() === "") return;
-    if (delegacion.trim() === "") return;
+    if (nombre.trim() === "" || delegacion.trim() === "") {
+      return alert("Por favor, rellena todos los campos");
+    }
 
     const payload = {
       nombre: nombre,
@@ -39,9 +77,9 @@ export default function Login() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
-        credentials: "include"
+        credentials: "include",
       });
-      
+
       if (response.ok) {
         const datos = await response.json();
         setAccount(datos.userData);
@@ -72,9 +110,9 @@ export default function Login() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
-        credentials: "include"
+        credentials: "include",
       });
-      
+
       if (response.ok) {
         const datos = await response.json();
         setAccount(datos.userData);
@@ -101,105 +139,190 @@ export default function Login() {
 
   return (
     <div className="bg-ceet min-h-screen w-full flex justify-center items-center p-4">
-      <div className={isHidden["inicio"] ? 'w-full max-w-md' : 'hidden w-full max-w-md'}>
-      <div className="bg-white p-8 rounded-xl shadow-lg flex flex-col gap-6 w-full max-w-md">
-        <h2 className="text-2xl text-ceet font-ceet font-bold text-center">
-          ¡Bienvenido/a!
-        </h2>
+      <div
+        className={
+          isHidden["inicio"] ? "w-full max-w-md" : "hidden w-full max-w-md"
+        }
+      >
+        <div className="bg-white p-8 rounded-xl shadow-lg flex flex-col gap-6 w-full max-w-md">
+          <h2 className="text-2xl text-ceet font-ceet font-bold text-center">
+            ¡Bienvenido/a!
+          </h2>
           <button
             className="h-9 border border-ceet w-full bg-ceet text-white font-ceet text-center gap-5 rounded-md transform active:scale-95 transition-transform"
-            type="button" onClick={() => {toggleHidden("inicio"); toggleHidden("public")}}>
+            type="button"
+            onClick={() => {
+              toggleHidden("inicio");
+              toggleHidden("public");
+            }}
+          >
             Entrar como representante
           </button>
           <button
             className="h-9 border border-ceet w-full bg-white text-ceet font-ceet text-center gap-5 rounded-md transform active:scale-95 transition-transform"
-            type="button" onClick={() => {toggleHidden("inicio"); toggleHidden("admin")}}>
+            type="button"
+            onClick={() => {
+              toggleHidden("inicio");
+              toggleHidden("admin");
+            }}
+          >
             Entrar como administrador/a
           </button>
           <button
             className="h-9 w-full bg-white text-ceet font-ceet text-center gap-5 rounded-md transform active:scale-95 transition-transform"
-            type="button" onClick={handleGoToPage}>
+            type="button"
+            onClick={handleGoToPage}
+          >
             Pantalla del estrado
           </button>
-      </div>
-      </div>
-
-      <div className={isHidden["admin"] ? 'w-full max-w-md' : 'hidden w-full max-w-md'}>
-      <div className="bg-white p-8 rounded-xl shadow-lg flex flex-col gap-6 w-full max-w-md">
-        <h2 className="text-2xl text-ceet font-ceet font-bold text-center">
-          Entrar como administrador/a
-        </h2>
-        <form className="flex flex-col gap-3" onSubmit={enviarAdmin}>
-          <label htmlFor="usuario" className="text-ceet font-ceet flex justify-center items-center">Nombre de usuario</label>
-          <input
-            id="usuario"
-            className="h-9 border border-ceet w-full text-ceet font-ceet text-center gap-5 rounded-md"
-            type="text"
-            placeholder="imissher"
-            value={usuarioTemp}
-            onChange={(e) => setUsuarioTemp(e.target.value)}
-          />
-          <label htmlFor="password" className="text-ceet font-ceet flex justify-center items-center">Contraseña</label>
-          <input
-            id="password"
-            className="h-9 border border-ceet w-full text-ceet font-ceet text-center gap-5 rounded-md"
-            type="password"
-            placeholder="contraseña..."
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          <button
-            className="h-9 border border-ceet w-full bg-ceet text-white font-ceet text-center gap-5 rounded-md transform active:scale-95 transition-transform"
-            type="submit"
-          >
-            Entrar
-          </button>
-          <button
-            className="h-9 border border-ceet w-full bg-white text-ceet font-ceet text-center gap-5 rounded-md transform active:scale-95 transition-transform"
-            type="button" onClick={() => {toggleHidden("inicio"); toggleHidden("admin")}}
-          >
-            Volver
-          </button>
-        </form>
-      </div>
+        </div>
       </div>
 
-      <div className={isHidden["public"] ? 'w-full max-w-md' : 'hidden w-full max-w-md'}>
-      <div className="bg-white p-8 rounded-xl shadow-lg flex flex-col gap-6 w-full max-w-md">
-        <h2 className="text-2xl text-ceet font-ceet font-bold text-center">Entrar como representante</h2>
-        <form className="flex flex-col gap-3" onSubmit={enviarPublic}>
-          <label htmlFor="nombre" className="text-ceet font-ceet flex justify-center items-center">Introduce tu nombre</label>
-          <input
-            id="nombre"
-            className="h-9 border border-ceet w-full text-ceet font-ceet text-center gap-5 rounded-md"
-            type="text"
-            placeholder="Ana"
-            value={nombre}
-            onChange={(e) => setNombre(e.target.value)}
-          />
-          <label htmlFor="delegacion" className="text-ceet font-ceet flex justify-center items-center">Introduce tu delegación</label>
-          <input
-            id="delegacion"
-            className="h-9 border border-ceet w-full text-ceet font-ceet text-center gap-5 rounded-md"
-            type="text"
-            placeholder="DAT-ETSIT-UPM"
-            value={delegacion}
-            onChange={(e) => setDelegacion(e.target.value)}
-          />
-          <button
-            className="h-9 border border-ceet w-full bg-ceet text-white font-ceet text-center gap-5 rounded-md transform active:scale-95 transition-transform"
-            type="submit"
-          >
-            Entrar
-          </button>
-          <button
-            className="h-9 border border-ceet w-full bg-white text-ceet font-ceet text-center gap-5 rounded-md transform active:scale-95 transition-transform"
-            type="button" onClick={() => {toggleHidden("inicio"); toggleHidden("public")}}
-          >
-            Volver
-          </button>
-        </form>
+      <div
+        className={
+          isHidden["admin"] ? "w-full max-w-md" : "hidden w-full max-w-md"
+        }
+      >
+        <div className="bg-white p-8 rounded-xl shadow-lg flex flex-col gap-6 w-full max-w-md">
+          <h2 className="text-2xl text-ceet font-ceet font-bold text-center">
+            Entrar como administrador/a
+          </h2>
+          <form className="flex flex-col gap-3" onSubmit={enviarAdmin}>
+            <label
+              htmlFor="usuario"
+              className="text-ceet font-ceet flex justify-center items-center"
+            >
+              Nombre de usuario
+            </label>
+            <input
+              id="usuario"
+              className="h-9 border border-ceet w-full text-ceet font-ceet text-center gap-5 rounded-md"
+              type="text"
+              placeholder="imissher"
+              value={usuarioTemp}
+              onChange={(e) => setUsuarioTemp(e.target.value)}
+            />
+            <label
+              htmlFor="password"
+              className="text-ceet font-ceet flex justify-center items-center"
+            >
+              Contraseña
+            </label>
+            <input
+              id="password"
+              className="h-9 border border-ceet w-full text-ceet font-ceet text-center gap-5 rounded-md"
+              type="password"
+              placeholder="contraseña..."
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <button
+              className="h-9 border border-ceet w-full bg-ceet text-white font-ceet text-center gap-5 rounded-md transform active:scale-95 transition-transform"
+              type="submit"
+            >
+              Entrar
+            </button>
+            <button
+              className="h-9 border border-ceet w-full bg-white text-ceet font-ceet text-center gap-5 rounded-md transform active:scale-95 transition-transform"
+              type="button"
+              onClick={() => {
+                toggleHidden("inicio");
+                toggleHidden("admin");
+              }}
+            >
+              Volver
+            </button>
+          </form>
+        </div>
       </div>
+
+      <div
+        className={
+          isHidden["public"] ? "w-full max-w-md" : "hidden w-full max-w-md"
+        }
+      >
+        <div className="bg-white p-8 rounded-xl shadow-lg flex flex-col gap-6 w-full max-w-md">
+          <h2 className="text-2xl text-ceet font-ceet font-bold text-center">
+            Entrar como representante
+          </h2>
+          <form className="flex flex-col gap-3" onSubmit={enviarPublic}>
+            <label
+              htmlFor="nombre"
+              className="text-ceet font-ceet flex justify-center items-center"
+            >
+              Introduce tu nombre
+            </label>
+            <input
+              id="nombre"
+              className="h-9 border border-ceet w-full text-ceet font-ceet text-center gap-5 rounded-md"
+              type="text"
+              placeholder="Ana"
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
+            />
+            <label
+              htmlFor="delegacion"
+              className="text-ceet font-ceet flex justify-center items-center"
+            >
+              Introduce tu socio
+            </label>
+            {/* DONE : AÑADIR UN DATALIST PARA PONER TODAS LAS DELEGACIONES, AUNQUE EL USUARIO DESPUÉS AUTOCOMPLETE EL SUYO */}
+            <div className="relative">
+              <input
+                id="delegacion"
+                type="text"
+                value={busqueda}
+                onChange={(e) => {
+                  setBusqueda(e.target.value);
+                  setDelegacion(e.target.value);
+                  setMostrarSocios(true);
+                }}
+                onFocus={() => setMostrarSocios(true)}
+                onBlur={() => setTimeout(() => setMostrarSocios(false), 200)}
+                placeholder="Ej: DAT-ETSIT-UPM"
+                className={inputStyles}
+                autoComplete="off"
+              />
+              {mostrarSocios && (
+                <ul className="absolute z-10 w-full mt-1 bg-white border border-ceet rounded-md shadow-lg max-h-48 overflow-y-auto">
+                  {socios
+                    .filter((s) =>
+                      s.toLowerCase().includes(busqueda.toLowerCase()),
+                    )
+                    .map((s, index) => (
+                      <li
+                        key={index}
+                        className="px-3 py-2 cursor-pointer text-sm font-ceet text-gray-700 hover:bg-ceet hover:text-white transition-colors"
+                        onClick={() => {
+                          setBusqueda(s);
+                          setDelegacion(s);
+                          setMostrarSocios(false);
+                        }}
+                      >
+                        {s}
+                      </li>
+                    ))}
+                </ul>
+              )}
+            </div>
+            <button
+              className="h-9 border border-ceet w-full bg-ceet text-white font-ceet text-center gap-5 rounded-md transform active:scale-95 transition-transform"
+              type="submit"
+            >
+              Entrar
+            </button>
+            <button
+              className="h-9 border border-ceet w-full bg-white text-ceet font-ceet text-center gap-5 rounded-md transform active:scale-95 transition-transform"
+              type="button"
+              onClick={() => {
+                toggleHidden("inicio");
+                toggleHidden("public");
+              }}
+            >
+              Volver
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );

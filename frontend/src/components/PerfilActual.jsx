@@ -5,6 +5,7 @@ export default function PerfilActual({ cerrarSesion }) {
 
   return (
     <div className="w-full flex-row justify-between px-4 grid grid-cols-7">
+      {/* TODO : ARREGLAR EL PERFIL NULL - NULL*/}
       <span className="text-gray-400 font-bold font-ceet py-2 col-span-6 justify-between items-center">
         {account.rol !== null
           ? `Has iniciado sesión como: ${account.nombre} - ${account.delegacion}`
