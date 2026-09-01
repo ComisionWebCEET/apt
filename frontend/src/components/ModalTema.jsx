@@ -132,8 +132,6 @@ export default function ModalTema({
 
       {/* DONE : Que en el Modal de los Minutos aparezca los minutos permitidos actuales*/}
 
-      {/* TODO : PONER OPCIÓN DE CAMBIAR TIEMPO A LAS SIGUIENTES PERSONAS QUE QUIERAN HABLAR, O A LAS QUE YA SE ENCUENTRAN EN LA COLA*/}
-
       <Dialog
         open={isOpen["tiempo"]}
         onClose={() => toggleOpen("tiempo")}
@@ -169,7 +167,7 @@ export default function ModalTema({
                   className={inputStyles}
                   onChange={(e) => setMinutos(e.target.value)}
                 >
-                  {/* TODO : EN LA OPCIÓN DURACIÓN, PONER UN CRONÓMETRO EN LUGAR DE DEJAR EL TEMPORIZADOR A 0:00*/}
+                  {/* TODO : EN LA OPCIÓN DURACIÓN, PREGUNTAR SI CUANDO SE CAMBIA EL TIEMPO, APLICA A LOS QUE YA ESTÁN ESPERANDO TAMBIÉN O SOLAMENTE A LOS QUE SOLICITAN INTERVENCIÓN DESPUÉS*/}
                   <option value="null">Sin duración</option>
                   <option value="0.5">30s</option>
                   <option value="1">1 min</option>
@@ -199,11 +197,9 @@ export default function ModalTema({
         </div>
       </Dialog>
 
-      {/* TODO : Que en el Modal de Añadir Turno aparezcan 2 inputs, uno para el nombre y otro para el socio para evitar errores de inputs*/}
+      {/* DONE : Que en el Modal de Añadir Turno aparezcan 2 inputs, uno para el nombre y otro para el socio para evitar errores de inputs*/}
 
-      {/* TODO : Que en el Modal de Añadir Turno aparezca en el input de Duración del turno una opción "Default" que coge el valor de "minutos" de la Asamblea*/}
-
-      {/* TODO : Que en el Modal de Añadir Turno aparezca en el input de Duración del turno una opción "Default" que coge el valor de "minutos" de la Asamblea*/}
+      {/* DONE : Que en el Modal de Añadir Turno aparezca en el input de Duración del turno una opción "Default" que coge el valor de "minutos" de la Asamblea*/}
 
       <Dialog
         open={isOpen["turnoManual"]}
@@ -315,44 +311,72 @@ export default function ModalTema({
                   <button
                     type="button"
                     className={btnAccionStyles}
-                    onClick={() => agregarTurno("Punto de orden")}
+                    onClick={() => {
+                      agregarTurno("Punto de orden");
+                      setTimeout(() => {
+                      driverObj.moveNext();
+                    }, 100);
+                    }}
                   >
                     Punto de orden
                   </button>
                   <button
                     type="button"
                     className={btnAccionStyles}
-                    onClick={() => agregarTurno("Apunte técnico")}
+                    onClick={() => {
+                      agregarTurno("Apunte técnico");
+                      setTimeout(() => {
+                      driverObj.moveNext();
+                    }, 100);
+                    }}
                   >
                     Apunte técnico
                   </button>
                   <button
                     type="button"
                     className={btnAccionStyles}
-                    onClick={() => agregarTurno("Punto de información")}
+                    onClick={() => {
+                      agregarTurno("Punto de información");
+                      setTimeout(() => {
+                      driverObj.moveNext();
+                    }, 100);
+                    }}
                   >
                     Punto de inf.
                   </button>
                   <button
                     type="button"
                     className={btnAccionStyles}
-                    onClick={() =>
-                      agregarTurno("Respuesta por alusión directa")
-                    }
+                    onClick={() =>{
+                      agregarTurno("Respuesta por alusión directa");
+                      setTimeout(() => {
+                      driverObj.moveNext();
+                    }, 100);
+                    }}
                   >
                     Alusión directa
                   </button>
                   <button
                     type="button"
                     className={btnAccionStyles}
-                    onClick={() => agregarTurno("Respuesta normal")}
+                    onClick={() => {
+                      agregarTurno("Respuesta normal");
+                      setTimeout(() => {
+                      driverObj.moveNext();
+                    }, 100);
+                    }}
                   >
                     Respuesta
                   </button>
                   <button
                     type="button"
                     className={btnAccionStyles}
-                    onClick={() => agregarTurno("Intervención")}
+                    onClick={() => {
+                      agregarTurno("Intervención");
+                      setTimeout(() => {
+                      driverObj.moveNext();
+                    }, 100);
+                  }}
                   >
                     Intervención
                   </button>
@@ -364,9 +388,6 @@ export default function ModalTema({
                   type="button"
                   onClick={() => {
                     toggleOpen("turnoManual");
-                    setTimeout(() => {
-                      driverObj.moveNext();
-                    }, 100);
                   }}
                   className={btnSecundarioStyles}
                 >

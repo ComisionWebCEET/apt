@@ -1,7 +1,7 @@
 export default function TemaActual({ asamblea }) {
   return (
     <div id="elemTemaActual" className="w-full py-4 flex flex-col justify-center overflow-hidden px-4 rounded-md">
-      <div className="py-4 bg-ceet text-white rounded-md">
+      <div className="py-4 bg-ceet text-white rounded-md dark:bg-[#063977]">
         <h2 className="gap-2 text-white font-ceet pl-4">Tema actual</h2>
         <div className="w-full overflow-hidden mt-1 @container gap-2">
           <h3 className="text-4xl font-bold text-white font-ceet whitespace-nowrap inline-block animate-reveal w-max pl-4 pr-4">
@@ -11,7 +11,7 @@ export default function TemaActual({ asamblea }) {
       </div>
       {asamblea.hayArchivo ? (
         <a
-          className="py-2 text-ceet font-ceet pl-4 hover:underline"
+          className="py-2 text-ceet font-ceet pl-4 hover:underline dark:text-white"
           href={asamblea.archivo}
           target="_blank"
           download
@@ -19,7 +19,7 @@ export default function TemaActual({ asamblea }) {
           Descargar la documentación de este punto
         </a>
       ) : (
-        <h2 className="py-2 text-ceet font-ceet pl-4">
+        <h2 className="py-2 text-ceet font-ceet pl-4 dark:text-white">
           No hay un archivo disponible.
         </h2>
       )}

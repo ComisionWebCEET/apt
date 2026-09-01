@@ -4,6 +4,9 @@
 
 @tailwind/preflight;
 @tailwind utilities;
+
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
     --color-ceet: #0088ff;
     --color-ceetdark: #063977;

@@ -47,6 +47,7 @@ export default function Login() {
     "DET-EITE-ULPGC",
     "DET-ETSIT-UMA",
     "JE-EPSL-UJA",
+    "Socio de honor"
   ];
 
   const navigate = useNavigate();
