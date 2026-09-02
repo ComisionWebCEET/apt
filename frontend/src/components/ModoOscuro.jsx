@@ -30,7 +30,7 @@ export default function ModoOscuro() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="font-medium text-gray-800 dark:text-neutral-200 rounded-full hover:bg-gray-200 dark:hover:bg-neutral-600 focus:outline-none focus:bg-gray-200 dark:focus:bg-neutral-600 col-span-1"
+      className="font-medium text-gray-800 dark:text-neutral-200 rounded-full hover:bg-gray-200 dark:hover:bg-neutral-600 focus:outline-none focus:bg-gray-200 dark:focus:bg-neutral-600"
       aria-label="Toggle dark mode"
     >
       <span className="group inline-flex shrink-0 justify-center items-center size-9">

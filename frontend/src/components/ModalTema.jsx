@@ -168,7 +168,7 @@ export default function ModalTema({
                   className={inputStyles}
                   onChange={(e) => setMinutos(e.target.value)}
                 >
-                  {/* TODO : EN LA OPCIÓN DURACIÓN, PREGUNTAR SI CUANDO SE CAMBIA EL TIEMPO, APLICA A LOS QUE YA ESTÁN ESPERANDO TAMBIÉN O SOLAMENTE A LOS QUE SOLICITAN INTERVENCIÓN DESPUÉS*/}
+                  {/* DONE : EN LA OPCIÓN DURACIÓN, PREGUNTAR SI CUANDO SE CAMBIA EL TIEMPO, APLICA A LOS QUE YA ESTÁN ESPERANDO TAMBIÉN O SOLAMENTE A LOS QUE SOLICITAN INTERVENCIÓN DESPUÉS*/}
                   <option value="null">Sin duración</option>
                   <option value="0.5">30s</option>
                   <option value="1">1 min</option>

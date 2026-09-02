@@ -421,9 +421,9 @@ io.on("connection", async (socket) => {
         "UPDATE asamblea SET minutos = ? WHERE activo = true",
         [datos.minutos],
       );
-      {/* TODO: BUSCAR QUÉ COLUMNA DE TURNOS DEBERÍA APARECER AQUÍ*/}
+      {/* DONE: BUSCAR QUÉ COLUMNA DE TURNOS DEBERÍA APARECER AQUÍ*/}
       await connection.query(
-        "UPDATE turnos SET minutos = ? WHERE activo = true",
+        "UPDATE turnos SET minutos = ? WHERE activo = true AND hablando = false AND ejecutado = false",
         [datos.minutos],
       );
       await update();

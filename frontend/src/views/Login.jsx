@@ -178,6 +178,7 @@ export default function Login() {
             Pantalla del estrado
           </button>
         </div>
+        <h5 className="text-sm font-bold text-white dark:text-white font-ceet text-center py-4">❤️ Gracias UVigo por hostear el backend de esta aplicación ❤️</h5>
       </div>
 
       <div

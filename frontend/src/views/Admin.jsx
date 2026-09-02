@@ -14,7 +14,7 @@ import ModalTema from "../components/ModalTema";
 import * as XLSX from "xlsx";
 
 {
-  /* TODO : Preguntar a David si cuando se cierran turnos, debemos permitir los puntos de orden (solo junta), los apuntes técnicos (este si) y los puntos de información (este tmb) (y, opcionalmente, los chistes)*/
+  /* DONE : Preguntar a David si cuando se cierran turnos, debemos permitir los puntos de orden (solo junta), los apuntes técnicos (este si) y los puntos de información (este tmb) (y, opcionalmente, los chistes)*/
 }
 
 {
@@ -141,18 +141,18 @@ export default function Admin() {
           className="grid grid-cols-8 gap-3 w-full min-h-[40px] justify-between items-stretch"
           key={turnoActual.id}
         >
-          <div className="py-2 flex flex-col justify-center items-center font-semibold bg-ceet text-white border border-ceet col-span-1 rounded-sm">
+          <div className="py-2 flex flex-col justify-center items-center font-semibold bg-ceet dark:bg-[#063977] text-white border border-ceet dark:border-[#063977] col-span-1 rounded-sm">
             {turnosIndex}.
           </div>
-          <div className="py-2 flex flex-col justify-center items-center font-ceet text-ceet font-bold border border-ceet col-span-2 rounded-sm">
+          <div className="flex flex-col justify-center items-center text-center font-ceet text-ceet dark:text-white font-bold border border-ceet dark:border-[#063977] col-span-2 bg-white dark:bg-[#063977] rounded-sm py-2 px-1 break-words">
             {turnoActual.nombre} - {turnoActual.delegacion}
           </div>
-          <div className="py-2 flex flex-col justify-center items-center font-ceet text-ceet border border-ceet col-span-3 rounded-sm">
+          <div className="py-2 flex flex-col justify-center items-center font-ceet text-ceet dark:text-white border border-ceet dark:border-white col-span-2 rounded-sm">
             {turnoActual.intervencion}
           </div>
           <button
             id="botonDarPalabra"
-            className="border border-ceet font-ceet text-black py-2 col-span-1 rounded-sm"
+            className="border border-ceet font-ceet text-black py-2 col-span-1 rounded-sm dark:border-white dark:text-white"
             type="button"
             onClick={() => {
               socket.emit("darPalabra", turnoActual.id);
@@ -163,7 +163,7 @@ export default function Admin() {
           </button>
           <button
             id="botonEliminarTurno"
-            className="border border-red-800 font-ceet text-red-800 py-2 col-span-1 rounded-sm"
+            className="border border-red-800 dark:border-red-400 font-ceet text-red-800 dark:text-red-400 py-2 col-span-1 rounded-sm"
             type="button"
             onClick={() => {
               socket.emit("eliminarTurno", turnoActual.id);
@@ -240,7 +240,7 @@ export default function Admin() {
   }, []);
 
   const cambiarTema = (e) => {
-    e.preventDefaulct();
+    e.preventDefault();
     if (!tema.trim()) return;
 
     socket.emit("actualizarTema", {
@@ -269,6 +269,36 @@ export default function Admin() {
 
   const setDelegacionRef = (valor) => {
     delegacion.current = valor;
+  };
+
+  const pedirTurno = (intervencion) => {
+    const prioridades = {
+      "Punto de orden": { prioridad: 6, icono: "/fr_apunteTecnico.png" },
+      "Apunte técnico": { prioridad: 5, icono: "/fr_apunteTecnico.png" },
+      "Punto de información": {
+        prioridad: 4,
+        icono: "/fr_puntoInformacion.png",
+      },
+      "Respuesta por alusión directa": {
+        prioridad: 3,
+        icono: "/fr_respuestaDirecta.png",
+      },
+      "Respuesta normal": { prioridad: 2, icono: "/fr_respuestaDirecta.png" },
+      Intervención: { prioridad: 1, icono: "/fr_intervencionSimple.png" },
+    };
+
+    socket.emit("pedirTurno", {
+      tema: asamblea.tema,
+      nombre: account.nombre,
+      delegacion: account.delegacion,
+      intervencion: intervencion,
+      prioridad: prioridades[intervencion].prioridad,
+      minutos: asamblea.minutos,
+      icono: prioridades[intervencion].icono,
+      solicitud: true,
+      hablando: false,
+      ejecutado: false,
+    });
   };
 
   const agregarTurno = (intervencion) => {
@@ -389,18 +419,97 @@ export default function Admin() {
         </div>
 
         <div className="col-span-2 h-full flex flex-col gap-4 overflow-hidden">
-          <div
-            id="turnoAbiertoCerrado"
-            className="flex flex-col gap-3 w-full justify-between items-center px-4"
-          >
+          <div className="w-full flex justify-center items-center">
             {asamblea.turnoAbierto ? (
-              <span className="font-ceet text-ceet font-bold bg-gray-100 dark:bg-gray-800 px-6 py-2 rounded-md">
-                Turno abierto
-              </span>
+              <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 w-full">
+                <button
+                  type="button"
+                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                  onClick={() => pedirTurno("Punto de orden")}
+                >
+                  Punto de orden
+                </button>
+                <button
+                  type="button"
+                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                  onClick={() => pedirTurno("Apunte técnico")}
+                >
+                  Apunte técnico
+                </button>
+                <button
+                  type="button"
+                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                  onClick={() => pedirTurno("Punto de información")}
+                >
+                  Punto de información
+                </button>
+                <button
+                  type="button"
+                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                  onClick={() => pedirTurno("Respuesta por alusión directa")}
+                >
+                  Alusión directa
+                </button>
+                <button
+                  type="button"
+                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                  onClick={() => pedirTurno("Respuesta normal")}
+                >
+                  Respuesta normal
+                </button>
+                <button
+                  type="button"
+                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                  onClick={() => pedirTurno("Intervención")}
+                >
+                  Intervención
+                </button>
+              </div>
             ) : (
-              <span className="font-ceet text-ceet font-bold bg-gray-100 dark:bg-gray-800 px-6 py-2 rounded-md">
-                Turno cerrado (womp womp)
-              </span>
+              <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 w-full">
+                <button
+                  type="button"
+                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                  onClick={() => pedirTurno("Punto de orden")}
+                >
+                  Punto de orden
+                </button>
+                <button
+                  type="button"
+                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                  onClick={() => pedirTurno("Apunte técnico")}
+                >
+                  Apunte técnico
+                </button>
+                <button
+                  type="button"
+                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                  onClick={() => pedirTurno("Punto de información")}
+                >
+                  Punto de información
+                </button>
+                <button
+                  type="button"
+                  className="bg-[#8a8a8a] dark:bg-[#4e5864] rounded-md font-ceet text-[#c5bfbf] py-2"
+                  title="Turno cerrado"
+                >
+                  Alusión directa
+                </button>
+                <button
+                  type="button"
+                  className="bg-[#8a8a8a] dark:bg-[#4e5864] rounded-md font-ceet text-[#c5bfbf] py-2"
+                  title="Turno cerrado"
+                >
+                  Respuesta normal
+                </button>
+                <button
+                  type="button"
+                  className="bg-[#8a8a8a] dark:bg-[#4e5864] rounded-md font-ceet text-[#c5bfbf] py-2"
+                  title="Turno cerrado"
+                >
+                  Intervención
+                </button>
+              </div>
             )}
           </div>
 
