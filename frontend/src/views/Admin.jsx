@@ -138,7 +138,7 @@ export default function Admin() {
     if (!turnoActual.hablando && !turnoActual.ejecutado) {
       turnosActivos.push(
         <div
-          className="grid grid-cols-8 gap-3 w-full min-h-[40px] justify-between items-stretch"
+          className="grid grid-cols-7 gap-3 w-full min-h-[40px] justify-between items-stretch"
           key={turnoActual.id}
         >
           <div className="py-2 flex flex-col justify-center items-center font-semibold bg-ceet dark:bg-[#063977] text-white border border-ceet dark:border-[#063977] col-span-1 rounded-sm">
