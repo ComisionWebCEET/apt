@@ -351,6 +351,7 @@ export default function Admin() {
         toggleOpen={toggleOpen}
         asamblea={asamblea}
         exportarHistorial={exportarHistorial}
+        driverObj={driverObj}
       />
 
       <ModalTema
@@ -371,6 +372,7 @@ export default function Admin() {
         setNombreRef={setNombreRef}
         setDelegacionRef={setDelegacionRef}
         socios={socios}
+        driverObj={driverObj}
       />
 
       <TemaActual asamblea={asamblea} />
