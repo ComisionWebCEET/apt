@@ -16,8 +16,8 @@ export default function ModalTema({
   setNombreRef,
   setDelegacionRef,
   filtroRepresentante,
-  driverObj,
   socios,
+  driverObj
 }) {
   const inputStyles =
     "w-full px-3 py-2 border border-ceet rounded-md text-ceet font-ceet focus:outline-none focus:ring-2 focus:ring-ceet/50";
@@ -28,7 +28,8 @@ export default function ModalTema({
   const btnAccionStyles =
     "p-2 text-sm font-ceet text-ceet bg-white border border-ceet rounded-md hover:bg-ceet hover:text-white transition-colors flex items-center justify-center text-center h-full";
 
-  const [busqueda, setBusqueda] = useState("");
+  const [busquedaTemas, setBusquedaTemas] = useState("");
+  const [busquedaSocios, setBusquedaSocios] = useState("");
   const [mostrarTemas, setMostrarTemas] = useState(false);
   const [mostrarSocios, setMostrarSocios] = useState(false);
 
@@ -71,7 +72,7 @@ export default function ModalTema({
                     type="text"
                     value={tema}
                     onChange={(e) => {
-                      setBusqueda(e.target.value);
+                      setBusquedaTemas(e.target.value);
                       setDelegacionRef(e.target.value);
                       setMostrarTemas(true);
                     }}
@@ -87,14 +88,14 @@ export default function ModalTema({
                     <ul className="absolute z-10 w-full mt-1 bg-white border border-ceet rounded-md shadow-lg max-h-48 overflow-y-auto">
                       {odd
                         .filter((s) =>
-                          s.toLowerCase().includes(busqueda.toLowerCase()),
+                          s.toLowerCase().includes(busquedaTemas.toLowerCase()),
                         )
                         .map((s, index) => (
                           <li
                             key={index}
                             className="px-3 py-2 cursor-pointer text-sm font-ceet text-gray-700 hover:bg-ceet hover:text-white transition-colors"
                             onClick={() => {
-                              setBusqueda(s);
+                              setBusquedaTemas(s);
                               setTema(s);
                               cambiarTema(s);
                               setMostrarTemas(false);
@@ -244,9 +245,9 @@ export default function ModalTema({
                   <input
                     id="socio"
                     type="text"
-                    value={busqueda}
+                    value={busquedaSocios}
                     onChange={(e) => {
-                      setBusqueda(e.target.value);
+                      setBusquedaSocios(e.target.value);
                       setDelegacionRef(e.target.value);
                       setMostrarSocios(true);
                     }}
@@ -262,14 +263,14 @@ export default function ModalTema({
                     <ul className="absolute z-10 w-full mt-1 bg-white border border-ceet rounded-md shadow-lg max-h-48 overflow-y-auto">
                       {socios
                         .filter((s) =>
-                          s.toLowerCase().includes(busqueda.toLowerCase()),
+                          s.toLowerCase().includes(busquedaSocios.toLowerCase()),
                         )
                         .map((s, index) => (
                           <li
                             key={index}
                             className="px-3 py-2 cursor-pointer text-sm font-ceet text-gray-700 hover:bg-ceet hover:text-white transition-colors"
                             onClick={() => {
-                              setBusqueda(s);
+                              setBusquedaSocios(s);
                               setDelegacionRef(s);
                               setMostrarSocios(false);
                             }}
@@ -291,11 +292,14 @@ export default function ModalTema({
                 </label>
                 <select
                   id="mins"
-                  value={minutos}
-                  onChange={(e) => setMinutos(Number(e.target.value))}
+                  value={minutos === null ? "null" : minutos}
+                  onChange={(e) => {
+                    const valor = e.target.value;
+                    setMinutos(valor === "null" ? "null" : Number(valor));
+                  }}
                   className={inputStyles}
                 >
-                  <option value={asamblea.minutos}>Por defecto</option>
+                  <option value={asamblea?.minutos ?? "null"}>Por defecto</option>
                   <option value="null">Sin duración</option>
                   <option value="0.5">30s</option>
                   <option value="1">1 min</option>

@@ -374,22 +374,34 @@ io.on("connection", async (socket) => {
         [datos],
       );
 
-      if (rows.length > 0 && rows[0].minutos) {
-        tiempoRestante = rows[0].minutos * 60;
+      if (rows.length > 0) {
+        const rawMinutos = rows[0].minutos;
+        const limiteMinutos = (rawMinutos === "null" || rawMinutos === null) ? 0 : Number(rawMinutos);
 
         if (temporizador) clearInterval(temporizador);
 
-        io.emit("tiempo", tiempoRestante);
-
-        temporizador = setInterval(() => {
-          tiempoRestante--;
+        if (limiteMinutos > 0) {
+          tiempoRestante = Math.floor(limiteMinutos * 60);
           io.emit("tiempo", tiempoRestante);
 
-          if (tiempoRestante <= 0) {
-            clearInterval(temporizador);
-            io.emit("tiempo", 0);
-          }
-        }, 1000);
+          temporizador = setInterval(() => {
+            tiempoRestante--;
+            io.emit("tiempo", tiempoRestante);
+
+            if (tiempoRestante <= 0) {
+              clearInterval(temporizador);
+              io.emit("tiempo", 0);
+            }
+          }, 1000);
+        } else {
+          tiempoRestante = 0;
+          io.emit("tiempo", tiempoRestante);
+
+          temporizador = setInterval(() => {
+            tiempoRestante++;
+            io.emit("tiempo", tiempoRestante);
+          }, 1000);
+        }
       }
 
       await update();
@@ -407,6 +419,11 @@ io.on("connection", async (socket) => {
       connection = await pool.getConnection();
       await connection.query(
         "UPDATE asamblea SET minutos = ? WHERE activo = true",
+        [datos.minutos],
+      );
+      {/* TODO: BUSCAR QUÉ COLUMNA DE TURNOS DEBERÍA APARECER AQUÍ*/}
+      await connection.query(
+        "UPDATE turnos SET minutos = ? WHERE activo = true",
         [datos.minutos],
       );
       await update();
