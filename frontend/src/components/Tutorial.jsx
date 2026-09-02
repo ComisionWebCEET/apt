@@ -66,7 +66,7 @@ export const TutorialProvider = ({ children }) => {
                 hablando: false,
                 ejecutado: false,
               });
-              driverObj.moveNext();
+              driverRef.current.moveNext();
             },
           },
         },
