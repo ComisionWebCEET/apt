@@ -1,15 +1,12 @@
 import { driver } from "driver.js";
 import { socket } from "../config/socket";
-
-import { createContext, useContext, useRef } from "react";
+import { createContext, useContext, useState } from "react";
 
 const TutorialContext = createContext();
 
 export const TutorialProvider = ({ children }) => {
-  const driverRef = useRef(null);
-
-  if (!driverRef.current) {
-    driverRef.current = driver({
+  const [driverObj] = useState(() => {
+    const instance = driver({
       showProgress: true,
       popoverClass: "driverjs-theme",
       showButtons: ["next", "previous", "close"],
@@ -66,7 +63,7 @@ export const TutorialProvider = ({ children }) => {
                 hablando: false,
                 ejecutado: false,
               });
-              driverRef.current.moveNext();
+              instance.moveNext();
             },
           },
         },
@@ -233,13 +230,21 @@ export const TutorialProvider = ({ children }) => {
         },
       ],
     });
-  }
+
+    return instance;
+  });
 
   return (
-    <TutorialContext.Provider value={driverRef.current}>
+    <TutorialContext.Provider value={driverObj}>
       {children}
     </TutorialContext.Provider>
   );
 };
 
-export const useTutorial = () => useContext(TutorialContext);
+export const useTutorial = () => {
+  const context = useContext(TutorialContext);
+  if (context === undefined) {
+    console.error("useTutorial debe usarse dentro de un TutorialProvider");
+  }
+  return context;
+};

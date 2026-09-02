@@ -212,6 +212,7 @@ export default function Login() {
             </label>
             <input
               id="password"
+              autoComplete="current-password"
               className="h-9 border border-ceet w-full text-ceet font-ceet text-center gap-5 rounded-md"
               type="password"
               placeholder="contraseña..."
