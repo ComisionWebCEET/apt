@@ -269,8 +269,8 @@ export default function Public() {
                 </button>
                 <button
                   type="button"
-                  className="bg-[#8a8a8a] dark:bg-[#4e5864] rounded-md font-ceet text-[#c5bfbf] py-2"
-                  title="Turno cerrado"
+                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                  onClick={() => pedirTurno("Respuesta por alusión directa")}
                 >
                   Alusión directa
                 </button>

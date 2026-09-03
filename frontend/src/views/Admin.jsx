@@ -59,30 +59,32 @@ const representantes = [
 ];
 
 const socios = [
-  "CE-CUMe-UEx",
-  "CE-EINA-UniZar",
+  "CE-CUME-UEx",
   "CE-EI-UPF",
+  "CE-EINA-UNIZAR",
   "CE-EPCC-UEx",
   "CE-EPS-UAM",
+  "CE-ETSE-URV",
+  "CE-ETSIII-UPNA",
+  "DA-EPSG-UPV",
+  "DA-ETSI-US",
   "DA-ETSIIT-UC",
-  "DA-ETSIT-UVA",
-  "DAT-ETSETB-UPC",
-  "DAT-ETSIT-UPM",
-  "DE-CG-UPV",
+  "DA-ETSIT-UPV",
   "DE-EIF-URJC",
+  "DA-ETSIT-UVA",
+  "DAT-ETSIT-UPM",
   "DE-EPC-UCLM",
-  "DE-EPSE-UMH",
+  "DE-EPS-UA",
   "DE-EPS-UAH",
   "DE-EPS-UC3M",
-  "DE-EPS-UPSCEU",
+  "DE-EPS-USPCEU",
+  "DE-EPSE-UMH",
   "DE-ETSIT-UPCT",
-  "DE-ETSIT-UPV",
-  "DE-ETSI-US",
   "DEIIT-ETSIIT-UGR",
   "DEIT-EET-UVigo",
+  "DE-EPI-UniOvi",
   "DET-EITE-ULPGC",
-  "DET-ETSIT-UMA",
-  "JE-EPSL-UJA",
+  "LaSalle URL",
   "Presidencia",
   "Vicepresidencia",
   "Secretaría",
@@ -474,17 +476,8 @@ export default function Admin() {
 
               <button
                 type="button"
-                className={
-                  asamblea.turnoAbierto
-                    ? "bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
-                    : "bg-[#8a8a8a] dark:bg-[#4e5864] rounded-md font-ceet text-[#c5bfbf] py-2"
-                }
-                onClick={
-                  asamblea.turnoAbierto
-                    ? () => pedirTurno("Respuesta por alusión directa")
-                    : undefined
-                }
-                title={!asamblea.turnoAbierto ? "Turno cerrado" : undefined}
+                className={"bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"}
+                onClick={() => pedirTurno("Respuesta por alusión directa")}
               >
                 Alusión directa
               </button>
