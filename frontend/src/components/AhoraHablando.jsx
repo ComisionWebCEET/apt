@@ -34,21 +34,21 @@ export default function AhoraHablando({
               <h2 className="text-ceet dark:text-gray-300 font-ceet text-center animate-pulse mb-2">
                 Ahora hablando...
               </h2>
-              <h3 className="text-2xl text-ceet dark:text-gray-300 font-ceet text-center mb-2">
+              <h3 className="text-xl text-ceet dark:text-gray-300 font-ceet text-center mb-2">
                 {turnoHablando.intervencion}
               </h3>
-              <h3 className="text-5xl font-bold text-ceet dark:text-white font-ceet text-center break-words px-4 py-1">
+              <h3 className="text-4xl font-bold text-ceet dark:text-white font-ceet text-center break-words px-4 py-1">
                 {turnoHablando.nombre}
               </h3>  
-              <h3 className="text-4xl text-ceet dark:text-white font-ceet text-center break-words px-4 py-1">
+              <h3 className="text-3xl text-ceet dark:text-white font-ceet text-center break-words px-4 py-1">
                 {turnoHablando.delegacion}
               </h3>
             </>
           ) : (
-            <h3 className="text-4xl font-bold text-ceet dark:text-white font-ceet text-center break-words px-4">No hay nadie hablando</h3>
+            <h3 className="text-3xl font-bold text-ceet dark:text-white font-ceet text-center break-words px-4">No hay nadie hablando</h3>
           )}
           {turnoHablando && (
-            <span className="text-8xl font-bold text-ceet font-ceet mt-4">
+            <span className="text-7xl font-bold text-ceet font-ceet mt-4">
               {formatTime(tiempo)}
             </span>
           )}
@@ -67,21 +67,21 @@ export default function AhoraHablando({
               <h2 className="text-white dark:text-gray-300 font-ceet text-center animate-pulse mb-2">
                 Ahora hablando...
               </h2>
-              <h3 className="text-2xl text-white dark:text-gray-300 font-ceet text-center mb-2">
+              <h3 className="text-xl text-white dark:text-gray-300 font-ceet text-center mb-2">
                 {turnoHablando.intervencion}
               </h3>
-              <h3 className="text-5xl font-bold text-white dark:text-white font-ceet text-center break-words px-4 py-1">
+              <h3 className="text-4xl font-bold text-white dark:text-white font-ceet text-center break-words px-4 py-1">
                 {turnoHablando.nombre}
               </h3>  
-              <h3 className="text-4xl text-white dark:text-white font-ceet text-center break-words px-4 py-1">
+              <h3 className="text-3xl text-white dark:text-white font-ceet text-center break-words px-4 py-1">
                 {turnoHablando.delegacion}
               </h3>
             </>
           ) : (
-            <h3 className="text-4xl font-bold text-white dark:text-white font-ceet text-center break-words px-4">No hay nadie hablando</h3>
+            <h3 className="text-3xl font-bold text-white dark:text-white font-ceet text-center break-words px-4">No hay nadie hablando</h3>
           )}
           {turnoHablando && (
-            <span className="text-8xl font-bold text-white font-ceet mt-4">
+            <span className="text-7xl font-bold text-white font-ceet mt-4">
               {formatTime(tiempo)}
             </span>
           )}

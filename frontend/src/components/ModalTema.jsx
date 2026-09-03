@@ -17,7 +17,7 @@ export default function ModalTema({
   setDelegacionRef,
   filtroRepresentante,
   socios,
-  driverObj
+  driverObj,
 }) {
   const inputStyles =
     "w-full px-3 py-2 border border-ceet rounded-md text-ceet font-ceet focus:outline-none focus:ring-2 focus:ring-ceet/50";
@@ -77,33 +77,34 @@ export default function ModalTema({
                       setMostrarTemas(true);
                     }}
                     onFocus={() => setMostrarTemas(true)}
-                    onBlur={() =>
-                      setTimeout(() => setMostrarTemas(false), 200)
-                    }
+                    onBlur={() => setTimeout(() => setMostrarTemas(false), 200)}
                     placeholder="Ej: 1. Aprobación del Orden del Día."
                     className={inputStyles}
                     autoComplete="off"
                   />
                   {mostrarTemas && (
                     <ul className="absolute z-10 w-full mt-1 bg-white border border-ceet rounded-md shadow-lg max-h-48 overflow-y-auto">
-                      {odd
-                        .filter((s) =>
-                          s.toLowerCase().includes(busquedaTemas.toLowerCase()),
-                        )
-                        .map((s, index) => (
-                          <li
-                            key={index}
-                            className="px-3 py-2 cursor-pointer text-sm font-ceet text-gray-700 hover:bg-ceet hover:text-white transition-colors"
-                            onClick={() => {
-                              setBusquedaTemas(s);
-                              setTema(s);
-                              cambiarTema(s);
-                              setMostrarTemas(false);
-                            }}
-                          >
-                            {s}
-                          </li>
-                        ))}
+                      {odd.reduce((acc, s) => {
+                        if (
+                          s.toLowerCase().includes(busquedaTemas.toLowerCase())
+                        ) {
+                          acc.push(
+                            <li
+                              key={s}
+                              className="px-3 py-2 cursor-pointer text-sm font-ceet text-gray-700 hover:bg-ceet hover:text-white transition-colors"
+                              onClick={() => {
+                                setBusquedaTemas(s);
+                                setTema(s);
+                                cambiarTema(s);
+                                setMostrarTemas(false);
+                              }}
+                            >
+                              {s}
+                            </li>,
+                          );
+                        }
+                        return acc;
+                      }, [])}
                     </ul>
                   )}
                 </div>
@@ -261,23 +262,26 @@ export default function ModalTema({
                   />
                   {mostrarSocios && (
                     <ul className="absolute z-10 w-full mt-1 bg-white border border-ceet rounded-md shadow-lg max-h-48 overflow-y-auto">
-                      {socios
-                        .filter((s) =>
-                          s.toLowerCase().includes(busquedaSocios.toLowerCase()),
-                        )
-                        .map((s, index) => (
-                          <li
-                            key={index}
-                            className="px-3 py-2 cursor-pointer text-sm font-ceet text-gray-700 hover:bg-ceet hover:text-white transition-colors"
-                            onClick={() => {
-                              setBusquedaSocios(s);
-                              setDelegacionRef(s);
-                              setMostrarSocios(false);
-                            }}
-                          >
-                            {s}
-                          </li>
-                        ))}
+                      {socios.reduce((acc, s) => {
+                        if (
+                          s.toLowerCase().includes(busquedaSocios.toLowerCase())
+                        ) {
+                          acc.push(
+                            <li
+                              key={s}
+                              className="px-3 py-2 cursor-pointer text-sm font-ceet text-gray-700 hover:bg-ceet hover:text-white transition-colors"
+                              onClick={() => {
+                                setBusquedaSocios(s);
+                                setDelegacionRef(s);
+                                setMostrarSocios(false);
+                              }}
+                            >
+                              {s}
+                            </li>,
+                          );
+                        }
+                        return acc;
+                      }, [])}
                     </ul>
                   )}
                 </div>
@@ -299,7 +303,9 @@ export default function ModalTema({
                   }}
                   className={inputStyles}
                 >
-                  <option value={asamblea?.minutos ?? "null"}>Por defecto</option>
+                  <option value={asamblea?.minutos ?? "null"}>
+                    Por defecto
+                  </option>
                   <option value="null">Sin duración</option>
                   <option value="0.5">30s</option>
                   <option value="1">1 min</option>
@@ -318,8 +324,8 @@ export default function ModalTema({
                     onClick={() => {
                       agregarTurno("Punto de orden");
                       setTimeout(() => {
-                      driverObj.moveNext();
-                    }, 100);
+                        driverObj.moveNext();
+                      }, 100);
                     }}
                   >
                     Punto de orden
@@ -330,8 +336,8 @@ export default function ModalTema({
                     onClick={() => {
                       agregarTurno("Apunte técnico");
                       setTimeout(() => {
-                      driverObj.moveNext();
-                    }, 100);
+                        driverObj.moveNext();
+                      }, 100);
                     }}
                   >
                     Apunte técnico
@@ -342,8 +348,8 @@ export default function ModalTema({
                     onClick={() => {
                       agregarTurno("Punto de información");
                       setTimeout(() => {
-                      driverObj.moveNext();
-                    }, 100);
+                        driverObj.moveNext();
+                      }, 100);
                     }}
                   >
                     Punto de inf.
@@ -351,11 +357,11 @@ export default function ModalTema({
                   <button
                     type="button"
                     className={btnAccionStyles}
-                    onClick={() =>{
+                    onClick={() => {
                       agregarTurno("Respuesta por alusión directa");
                       setTimeout(() => {
-                      driverObj.moveNext();
-                    }, 100);
+                        driverObj.moveNext();
+                      }, 100);
                     }}
                   >
                     Alusión directa
@@ -366,8 +372,8 @@ export default function ModalTema({
                     onClick={() => {
                       agregarTurno("Respuesta normal");
                       setTimeout(() => {
-                      driverObj.moveNext();
-                    }, 100);
+                        driverObj.moveNext();
+                      }, 100);
                     }}
                   >
                     Respuesta
@@ -378,9 +384,9 @@ export default function ModalTema({
                     onClick={() => {
                       agregarTurno("Intervención");
                       setTimeout(() => {
-                      driverObj.moveNext();
-                    }, 100);
-                  }}
+                        driverObj.moveNext();
+                      }, 100);
+                    }}
                   >
                     Intervención
                   </button>

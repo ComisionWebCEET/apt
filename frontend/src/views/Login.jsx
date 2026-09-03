@@ -3,26 +3,7 @@ import { useAuth } from "../config/Auth";
 import { socket } from "../config/socket";
 import { useNavigate } from "react-router-dom";
 
-export default function Login() {
-  const { account, setAccount } = useAuth();
-
-  const [usuarioTemp, setUsuarioTemp] = useState("");
-  const [password, setPassword] = useState("");
-
-  const [nombre, setNombre] = useState("");
-  const [delegacion, setDelegacion] = useState("");
-
-  const baseUrl = import.meta.env.DEV
-    ? "http://localhost:8080"
-    : "https://api.pideturno.ceet.org.es";
-
-  const [busqueda, setBusqueda] = useState("");
-  const [mostrarSocios, setMostrarSocios] = useState(false);
-
-  const inputStyles =
-    "h-9 px-3 border border-ceet w-full text-ceet font-ceet text-center rounded-md focus:outline-none focus:ring-2 focus:ring-ceet/50";
-
-  const socios = [
+const socios = [
     "CE-CUMe-UEx",
     "CE-EINA-UniZar",
     "CE-EI-UPF",
@@ -47,8 +28,27 @@ export default function Login() {
     "DET-EITE-ULPGC",
     "DET-ETSIT-UMA",
     "JE-EPSL-UJA",
-    "Socio de honor"
+    "Socio de honor",
   ];
+
+export default function Login() {
+  const { account, setAccount } = useAuth();
+
+  const [usuarioTemp, setUsuarioTemp] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [nombre, setNombre] = useState("");
+  const [delegacion, setDelegacion] = useState("");
+
+  const baseUrl = import.meta.env.DEV
+    ? "http://localhost:8080"
+    : "https://api.pideturno.ceet.org.es";
+
+  const [busquedaSocios, setBusquedaSocios] = useState("");
+  const [mostrarSocios, setMostrarSocios] = useState(false);
+
+  const inputStyles =
+    "h-9 px-3 border border-ceet w-full text-ceet font-ceet text-center rounded-md focus:outline-none focus:ring-2 focus:ring-ceet/50";
 
   const navigate = useNavigate();
 
@@ -99,12 +99,12 @@ export default function Login() {
     if (password.trim() === "") return;
 
     const payload = {
-        nombre: null,
-        delegacion: null,
-        admin: true,
-        usuario: usuarioTemp,
-        password: password,
-      };
+      nombre: null,
+      delegacion: null,
+      admin: true,
+      usuario: usuarioTemp,
+      password: password,
+    };
 
     try {
       const url = `${baseUrl}/api/login`;
@@ -114,7 +114,7 @@ export default function Login() {
         body: JSON.stringify(payload),
         credentials: "include",
       });
-      
+
       if (response.ok) {
         const datos = await response.json();
         setAccount(datos.userData);
@@ -178,7 +178,9 @@ export default function Login() {
             Pantalla del estrado
           </button>
         </div>
-        <h5 className="text-sm font-bold text-white dark:text-white font-ceet text-center py-4">❤️ Gracias UVigo por hostear el backend de esta aplicación ❤️</h5>
+        <h5 className="text-sm font-bold text-white dark:text-white font-ceet text-center py-4">
+          ❤️ Gracias UVigo por hostear el backend de esta aplicación ❤️
+        </h5>
       </div>
 
       <div
@@ -275,9 +277,9 @@ export default function Login() {
               <input
                 id="delegacion"
                 type="text"
-                value={busqueda}
+                value={busquedaSocios}
                 onChange={(e) => {
-                  setBusqueda(e.target.value);
+                  setBusquedaSocios(e.target.value);
                   setDelegacion(e.target.value);
                   setMostrarSocios(true);
                 }}
@@ -289,23 +291,26 @@ export default function Login() {
               />
               {mostrarSocios && (
                 <ul className="absolute z-10 w-full mt-1 bg-white border border-ceet rounded-md shadow-lg max-h-48 overflow-y-auto">
-                  {socios
-                    .filter((s) =>
-                      s.toLowerCase().includes(busqueda.toLowerCase()),
-                    )
-                    .map((s, index) => (
-                      <li
-                        key={index}
-                        className="px-3 py-2 cursor-pointer text-sm font-ceet text-gray-700 hover:bg-ceet hover:text-white transition-colors"
-                        onClick={() => {
-                          setBusqueda(s);
-                          setDelegacion(s);
-                          setMostrarSocios(false);
-                        }}
-                      >
-                        {s}
-                      </li>
-                    ))}
+                  {socios.reduce((acc, s) => {
+                    if (
+                      s.toLowerCase().includes(busquedaSocios.toLowerCase())
+                    ) {
+                      acc.push(
+                        <li
+                          key={s}
+                          className="px-3 py-2 cursor-pointer text-sm font-ceet text-gray-700 hover:bg-ceet hover:text-white transition-colors"
+                          onClick={() => {
+                            setBusquedaSocios(s);
+                            setDelegacionRef(s);
+                            setMostrarSocios(false);
+                          }}
+                        >
+                          {s}
+                        </li>,
+                      );
+                    }
+                    return acc;
+                  }, [])}
                 </ul>
               )}
             </div>

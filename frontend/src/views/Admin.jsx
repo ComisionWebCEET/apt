@@ -54,6 +54,39 @@ const representantes = [
   { nombre: "Raúl", delegacion: "UPM" },
 ];
 
+const socios = [
+  "CE-CUMe-UEx",
+  "CE-EINA-UniZar",
+  "CE-EI-UPF",
+  "CE-EPCC-UEx",
+  "CE-EPS-UAM",
+  "DA-ETSIIT-UC",
+  "DA-ETSIT-UVA",
+  "DAT-ETSETB-UPC",
+  "DAT-ETSIT-UPM",
+  "DE-CG-UPV",
+  "DE-EIF-URJC",
+  "DE-EPC-UCLM",
+  "DE-EPSE-UMH",
+  "DE-EPS-UAH",
+  "DE-EPS-UC3M",
+  "DE-EPS-UPSCEU",
+  "DE-ETSIT-UPCT",
+  "DE-ETSIT-UPV",
+  "DE-ETSI-US",
+  "DEIIT-ETSIIT-UGR",
+  "DEIT-EET-UVigo",
+  "DET-EITE-ULPGC",
+  "DET-ETSIT-UMA",
+  "JE-EPSL-UJA",
+  "Presidencia",
+  "Vicepresidencia",
+  "Secretaría",
+  "Vocalía",
+  "Tesorería",
+  "Socio de honor",
+];
+
 const formatTime = (secs) => {
   const m = Math.floor(secs / 60);
   const s = secs % 60;
@@ -95,39 +128,6 @@ export default function Admin() {
     turnoAbierto: true,
     minutos: 0,
   });
-
-  const socios = [
-    "CE-CUMe-UEx",
-    "CE-EINA-UniZar",
-    "CE-EI-UPF",
-    "CE-EPCC-UEx",
-    "CE-EPS-UAM",
-    "DA-ETSIIT-UC",
-    "DA-ETSIT-UVA",
-    "DAT-ETSETB-UPC",
-    "DAT-ETSIT-UPM",
-    "DE-CG-UPV",
-    "DE-EIF-URJC",
-    "DE-EPC-UCLM",
-    "DE-EPSE-UMH",
-    "DE-EPS-UAH",
-    "DE-EPS-UC3M",
-    "DE-EPS-UPSCEU",
-    "DE-ETSIT-UPCT",
-    "DE-ETSIT-UPV",
-    "DE-ETSI-US",
-    "DEIIT-ETSIIT-UGR",
-    "DEIT-EET-UVigo",
-    "DET-EITE-ULPGC",
-    "DET-ETSIT-UMA",
-    "JE-EPSL-UJA",
-    "Presidencia",
-    "Vicepresidencia",
-    "Secretaría",
-    "Vocalía",
-    "Tesorería",
-    "Socio de honor",
-  ];
 
   const turnosActivos = [];
   let turnosIndex = 1;
@@ -420,97 +420,78 @@ export default function Admin() {
 
         <div className="col-span-2 h-full flex flex-col gap-4 overflow-hidden">
           <div className="w-full flex justify-center items-center">
-            {asamblea.turnoAbierto ? (
-              <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 w-full">
-                <button
-                  type="button"
-                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
-                  onClick={() => pedirTurno("Punto de orden")}
-                >
-                  Punto de orden
-                </button>
-                <button
-                  type="button"
-                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
-                  onClick={() => pedirTurno("Apunte técnico")}
-                >
-                  Apunte técnico
-                </button>
-                <button
-                  type="button"
-                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
-                  onClick={() => pedirTurno("Punto de información")}
-                >
-                  Punto de información
-                </button>
-                <button
-                  type="button"
-                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
-                  onClick={() => pedirTurno("Respuesta por alusión directa")}
-                >
-                  Alusión directa
-                </button>
-                <button
-                  type="button"
-                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
-                  onClick={() => pedirTurno("Respuesta normal")}
-                >
-                  Respuesta normal
-                </button>
-                <button
-                  type="button"
-                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
-                  onClick={() => pedirTurno("Intervención")}
-                >
-                  Intervención
-                </button>
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 w-full">
-                <button
-                  type="button"
-                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
-                  onClick={() => pedirTurno("Punto de orden")}
-                >
-                  Punto de orden
-                </button>
-                <button
-                  type="button"
-                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
-                  onClick={() => pedirTurno("Apunte técnico")}
-                >
-                  Apunte técnico
-                </button>
-                <button
-                  type="button"
-                  className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
-                  onClick={() => pedirTurno("Punto de información")}
-                >
-                  Punto de información
-                </button>
-                <button
-                  type="button"
-                  className="bg-[#8a8a8a] dark:bg-[#4e5864] rounded-md font-ceet text-[#c5bfbf] py-2"
-                  title="Turno cerrado"
-                >
-                  Alusión directa
-                </button>
-                <button
-                  type="button"
-                  className="bg-[#8a8a8a] dark:bg-[#4e5864] rounded-md font-ceet text-[#c5bfbf] py-2"
-                  title="Turno cerrado"
-                >
-                  Respuesta normal
-                </button>
-                <button
-                  type="button"
-                  className="bg-[#8a8a8a] dark:bg-[#4e5864] rounded-md font-ceet text-[#c5bfbf] py-2"
-                  title="Turno cerrado"
-                >
-                  Intervención
-                </button>
-              </div>
-            )}
+            <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 w-full">
+              <button
+                type="button"
+                className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                onClick={() => pedirTurno("Punto de orden")}
+              >
+                Punto de orden
+              </button>
+              <button
+                type="button"
+                className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                onClick={() => pedirTurno("Apunte técnico")}
+              >
+                Apunte técnico
+              </button>
+              <button
+                type="button"
+                className="bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                onClick={() => pedirTurno("Punto de información")}
+              >
+                Punto de información
+              </button>
+
+              <button
+                type="button"
+                className={
+                  asamblea.turnoAbierto
+                    ? "bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                    : "bg-[#8a8a8a] dark:bg-[#4e5864] rounded-md font-ceet text-[#c5bfbf] py-2"
+                }
+                onClick={
+                  asamblea.turnoAbierto
+                    ? () => pedirTurno("Respuesta por alusión directa")
+                    : undefined
+                }
+                title={!asamblea.turnoAbierto ? "Turno cerrado" : undefined}
+              >
+                Alusión directa
+              </button>
+              <button
+                type="button"
+                className={
+                  asamblea.turnoAbierto
+                    ? "bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                    : "bg-[#8a8a8a] dark:bg-[#4e5864] rounded-md font-ceet text-[#c5bfbf] py-2"
+                }
+                onClick={
+                  asamblea.turnoAbierto
+                    ? () => pedirTurno("Respuesta normal")
+                    : undefined
+                }
+                title={!asamblea.turnoAbierto ? "Turno cerrado" : undefined}
+              >
+                Respuesta normal
+              </button>
+              <button
+                type="button"
+                className={
+                  asamblea.turnoAbierto
+                    ? "bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                    : "bg-[#8a8a8a] dark:bg-[#4e5864] rounded-md font-ceet text-[#c5bfbf] py-2"
+                }
+                onClick={
+                  asamblea.turnoAbierto
+                    ? () => pedirTurno("Intervención")
+                    : undefined
+                }
+                title={!asamblea.turnoAbierto ? "Turno cerrado" : undefined}
+              >
+                Intervención
+              </button>
+            </div>
           </div>
 
           <div
