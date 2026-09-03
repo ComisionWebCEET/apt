@@ -10,7 +10,11 @@ import PerfilActual from "../components/PerfilActual";
 import PanelAdmin from "../components/PanelAdmin";
 import TemaActual from "../components/TemaActual";
 import AhoraHablando from "../components/AhoraHablando";
+
 import ModalTema from "../components/ModalTema";
+import ModalTiempo from "../components/ModalTiempo";
+import ModalTurno from "../components/ModalTurno";
+
 import * as XLSX from "xlsx";
 
 {
@@ -394,16 +398,41 @@ export default function Admin() {
         representantes={representantes}
         odd={odd}
         setTema={setTema}
+        cambiarTema={cambiarTema}
+        setDelegacionRef={setDelegacionRef}
+        driverObj={driverObj}
+      />
+
+      <ModalTiempo
+        isOpen={isOpen}
+        toggleOpen={toggleOpen}
+        nombre={nombre}
+        delegacion={delegacion}
+        asamblea={asamblea}
+        representantes={representantes}
+        setMinutos={setMinutos}
+        cambiarTiempo={cambiarTiempo}
+        minutos={minutos}
+        driverObj={driverObj}
+      />
+
+      <ModalTurno
+        isOpen={isOpen}
+        toggleOpen={toggleOpen}
+        nombre={nombre}
+        delegacion={delegacion}
+        asamblea={asamblea}
+        representantes={representantes}
         setMinutos={setMinutos}
         agregarTurno={agregarTurno}
-        cambiarTema={cambiarTema}
-        cambiarTiempo={cambiarTiempo}
         minutos={minutos}
         setNombreRef={setNombreRef}
         setDelegacionRef={setDelegacionRef}
         socios={socios}
         driverObj={driverObj}
       />
+
+
 
       <TemaActual asamblea={asamblea} />
 
