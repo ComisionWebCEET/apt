@@ -284,7 +284,7 @@ export default function Login() {
                   setMostrarSocios(true);
                 }}
                 onFocus={() => setMostrarSocios(true)}
-                onBlur={() => setTimeout(() => setMostrarSocios(false), 200)}
+                onBlur={() => setMostrarTemas(false)}
                 placeholder="Ej: DAT-ETSIT-UPM"
                 className={inputStyles}
                 autoComplete="off"
@@ -299,9 +299,9 @@ export default function Login() {
                         <li
                           key={s}
                           className="px-3 py-2 cursor-pointer text-sm font-ceet text-gray-700 hover:bg-ceet hover:text-white transition-colors"
-                          onClick={() => {
+                          onMouseDown={() => {
                             setBusquedaSocios(s);
-                            setDelegacionRef(s);
+                            setDelegacion(s);
                             setMostrarSocios(false);
                           }}
                         >
