@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "../config/Auth";
 import { socket } from "../config/socket";
+import { useNavigate } from "react-router-dom";
 
 import TemaActual from "../components/TemaActual";
 import AhoraHablando from "../components/AhoraHablando";
@@ -23,6 +24,12 @@ export default function Estrado() {
     turnoAbierto: true,
     minutos: 0,
   });
+
+  const navigate = useNavigate();
+
+  const handleGoToPage = () => {
+    navigate("/");
+  };
 
   const turnosActivos = [];
   let turnosIndex = 1;
@@ -104,6 +111,15 @@ export default function Estrado() {
         </div>
 
       </div>
+
+      <button
+        className="h-9 w-full bg-white text-ceet font-ceet text-center gap-5 rounded-md transform active:scale-95 transition-transform"
+        type="button"
+        onClick={handleGoToPage}
+      >
+        Volver al inicio
+      </button>
+
     </div>
   );
 }

@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "../config/Auth";
-import { socket } from "../config/socket";
 import { useNavigate } from "react-router-dom";
 
 const socios = [
