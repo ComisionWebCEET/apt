@@ -13,8 +13,7 @@ export default function AhoraHablando({
   const esCronometro = minutos === "null" || minutos === null;
 
   const parsedMinutos = Number(minutos);
-  const tiempoTotalSegundos =
-    parsedMinutos && parsedMinutos > 0 ? parsedMinutos * 60 : 300;
+  const tiempoTotalSegundos = parsedMinutos && parsedMinutos > 0 ? parsedMinutos * 60 : 300;
   const progreso = esCronometro
     ? 0
     : Math.min(Math.max(tiempo / tiempoTotalSegundos, 0), 1);

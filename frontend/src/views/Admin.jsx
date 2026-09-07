@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useId } from "react";
 import { useAuth } from "../config/Auth";
 import { socket } from "../config/socket";
 
-import { useTutorial } from "../components/Tutorial";
+import { useTutorial } from "../hooks/useTutorial";
 import "driver.js/dist/driver.css";
 import "../driver.css";
 
@@ -115,7 +115,7 @@ export default function Admin() {
   const [tema, setTema] = useState("");
   const nombre = useRef("");
   const delegacion = useRef("");
-  const [minutos, setMinutos] = useState(3);
+  const [minutos, setMinutos] = useState(5);
 
   const [isRunning, setIsRunning] = useState(false);
 
@@ -261,12 +261,21 @@ export default function Admin() {
   const cambiarTiempo = (e) => {
     e.preventDefault();
 
+    const formData = new FormData(e.target);
+    const valorSelect = formData.get("minutos");
+
     socket.emit("cambiarTiempo", {
-      minutos: minutos === "null" ? null : Number(minutos),
+      minutos: valorSelect === "null" ? null : Number(valorSelect),
     });
 
-    setMinutos(3);
+    setMinutos(5);
     toggleOpen("tiempo");
+
+    if (driverObj) {
+      setTimeout(() => {
+        driverObj.moveNext();
+      }, 100);
+    }
   };
 
   const setNombreRef = (valor) => {
@@ -434,8 +443,6 @@ export default function Admin() {
         driverObj={driverObj}
       />
 
-
-
       <TemaActual asamblea={asamblea} />
 
       <div className="w-full flex-1 grid grid-cols-3 gap-6 px-4 overflow-hidden pb-4 mt-4">
@@ -476,7 +483,9 @@ export default function Admin() {
 
               <button
                 type="button"
-                className={"bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"}
+                className={
+                  "bg-ceet dark:bg-[#063977] rounded-md font-ceet text-white py-2"
+                }
                 onClick={() => pedirTurno("Respuesta por alusión directa")}
               >
                 Alusión directa

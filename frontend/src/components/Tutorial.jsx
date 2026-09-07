@@ -2,7 +2,7 @@ import { driver } from "driver.js";
 import { socket } from "../config/socket";
 import { createContext, useContext, useState } from "react";
 
-const TutorialContext = createContext();
+export const TutorialContext = createContext();
 
 export const TutorialProvider = ({ children }) => {
   const [driverObj] = useState(() => {
@@ -57,7 +57,7 @@ export const TutorialProvider = ({ children }) => {
                 nombre: "Pepito",
                 delegacion: "DAT-ETSIT-UPM",
                 intervencion: "Intervención",
-                prioridad: 1,
+                prioridad: 0,
                 minutos: 3,
                 solicitud: false,
                 hablando: false,
@@ -125,7 +125,7 @@ export const TutorialProvider = ({ children }) => {
           popover: {
             title: "Ajustes del Tema",
             description:
-              'Aquí podrás ver cuál es el tema actual y cambiar al nuevo tema: puedes elegir uno de los predeterminados (recomendado) o escribir el tuyo propio!<br><br>Dale a "Cancelar" para seguir con el tour.',
+              'Aquí podrás ver cuál es el tema actual y cambiar al nuevo tema: puedes elegir uno de los predeterminados (recomendado) o escribir el tuyo propio!<br><br>Cambia el tema o dale a "Cancelar" para seguir con el tour.',
             side: "bottom",
             align: "start",
             disableButtons: ["next", "previous", "close"],
@@ -147,7 +147,7 @@ export const TutorialProvider = ({ children }) => {
           popover: {
             title: "Ajustes del Tiempo",
             description:
-              'Aquí puedes ver los minutos permitidos actualmente y cambiar los minutos a las siguientes intervenciones aún no solicitadas.<br><br>Dale a "Cancelar" para seguir con el tour.',
+              'Aquí puedes ver los minutos permitidos actualmente y cambiar los minutos a las siguientes intervenciones aún no solicitadas.<br><br>Cambia el tiempo o dale a "Cancelar" para seguir con el tour.',
             side: "bottom",
             align: "start",
             disableButtons: ["next", "previous", "close"],
@@ -239,12 +239,4 @@ export const TutorialProvider = ({ children }) => {
       {children}
     </TutorialContext.Provider>
   );
-};
-
-export const useTutorial = () => {
-  const context = useContext(TutorialContext);
-  if (context === undefined) {
-    console.error("useTutorial debe usarse dentro de un TutorialProvider");
-  }
-  return context;
 };

@@ -112,7 +112,16 @@ export default function ModalTema({
                 >
                   Cancelar
                 </button>
-                <button type="submit" className={btnPrimarioStyles}>
+                <button
+                  type="submit"
+                  className={btnPrimarioStyles}
+                  onClick={() => {
+                    toggleOpen("tema");
+                    setTimeout(() => {
+                      driverObj.moveNext();
+                    }, 100);
+                  }}
+                >
                   Guardar
                 </button>
               </div>
