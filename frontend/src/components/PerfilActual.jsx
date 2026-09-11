@@ -4,13 +4,15 @@ import ModoOscuro from "./ModoOscuro";
 export default function PerfilActual({ cerrarSesion }) {
   const { account, setAccount } = useAuth();
 
+  if (!account) return null;
+
   return (
     <div className="w-full flex justify-between items-center px-4 py-2">
       {/* DONE : ARREGLAR EL PERFIL NULL - NULL*/}
       <span className="text-gray-400 font-bold font-ceet">
         {account.rol !== null
-          ? `Has iniciado sesión como: ${account.nombre} - ${account.delegacion}`
-          : `Has iniciado sesión como: ${account.nombre} - ${account.delegacion} (${account.rol})`}
+          ? `Has iniciado sesión como: ${account.nombre} - ${account.delegacion} (${account.rol})`
+          : `Has iniciado sesión como: ${account.nombre} - ${account.delegacion}`}
       </span>
 
       <div className="flex items-center gap-3">

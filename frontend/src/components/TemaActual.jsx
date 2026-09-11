@@ -20,7 +20,7 @@ export default function TemaActual({ asamblea }) {
         </a>
       ) : (
         <h2 className="py-2 text-ceet font-ceet pl-4 dark:text-white">
-          No hay un archivo disponible.
+          Documentación no disponible. Entra a la <a className="hover:underline" href={"https://sites.google.com/ceet.org.es/intranet/asambleas/congreso-de-estudios-de-telecomunicaci%C3%B3n-ago/xxxvii-c-ee-t?authuser=1"} target="_blank">Intranet</a> para acceder a ella
         </h2>
       )}
     </div>

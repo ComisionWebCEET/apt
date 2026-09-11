@@ -134,7 +134,7 @@ export default function ModalTurno({
               </div>
 
               <div className="mt-2">
-                <p className="text-sm font-medium text-gray-700 mb-2">
+                <p className="text-sm font-medium font-ceet text-ceet mb-2">
                   Tipo de intervención:
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">

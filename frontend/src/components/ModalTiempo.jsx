@@ -51,12 +51,8 @@ export default function ModalTiempo({
                 <select
                   id="min"
                   name="minutos"
-                  value={minutos === null ? "null" : minutos}
+                  defaultValue={asamblea?.minutos === null ? "null" : asamblea?.minutos}
                   className={inputStyles}
-                  onChange={(e) => {
-                    const valor = e.target.value;
-                    setMinutos(valor === "null" ? null : Number(valor));
-                  }}
                 >
                   {/* DONE : EN LA OPCIÓN DURACIÓN, PREGUNTAR SI CUANDO SE CAMBIA EL TIEMPO, APLICA A LOS QUE YA ESTÁN ESPERANDO TAMBIÉN O SOLAMENTE A LOS QUE SOLICITAN INTERVENCIÓN DESPUÉS*/}
                   <option value="null">Sin duración</option>

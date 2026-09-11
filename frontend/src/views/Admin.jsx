@@ -268,7 +268,6 @@ export default function Admin() {
       minutos: valorSelect === "null" ? null : Number(valorSelect),
     });
 
-    setMinutos(5);
     toggleOpen("tiempo");
 
     if (driverObj) {
