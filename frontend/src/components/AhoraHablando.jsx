@@ -55,7 +55,7 @@ export default function AhoraHablando({
       </div>
 
       <div
-        className="absolute inset-0 flex flex-col items-center justify-center p-6 bg-ceet dark:bg-[#063977] pointer-events-none transition-all duration-500 ease-linear z-10"
+        className="absolute inset-0 flex flex-col items-center justify-center p-6 bg-ceet dark:bg-[#063977] pointer-events-none transition-[clip-path] duration-500 ease-linear z-10"
         style={{ clipPath: `inset(${porcentajeRecorte}% 0 0 0)` }}
       >
         <div

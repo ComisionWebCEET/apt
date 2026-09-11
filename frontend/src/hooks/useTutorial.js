@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { TutorialContext } from "../components/Tutorial";
+import { TutorialContext } from "../components/TutorialContext";
 
 export const useTutorial = () => {
     const context = useContext(TutorialContext);

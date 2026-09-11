@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useAuth } from "../config/Auth";
 import { useNavigate } from "react-router-dom";
 
@@ -44,7 +44,7 @@ export default function Login() {
   const [password, setPassword] = useState("");
 
   const [nombre, setNombre] = useState("");
-  const [delegacion, setDelegacion] = useState("");
+  const delegacion = useRef("");
 
   const baseUrl = import.meta.env.DEV
     ? "http://localhost:8080"
@@ -67,13 +67,13 @@ export default function Login() {
 
   const enviarPublic = async (e) => {
     e.preventDefault();
-    if (nombre.trim() === "" || delegacion.trim() === "") {
+    if (nombre.trim() === "" || delegacion.current.trim() === "") {
       return alert("Por favor, rellena todos los campos");
     }
 
     const payload = {
       nombre: nombre,
-      delegacion: delegacion,
+      delegacion: delegacion.current,
       admin: false,
       usuario: null,
       password: null,
@@ -286,11 +286,11 @@ export default function Login() {
                 value={busquedaSocios}
                 onChange={(e) => {
                   setBusquedaSocios(e.target.value);
-                  setDelegacion(e.target.value);
+                  delegacion.current = e.target.value;
                   setMostrarSocios(true);
                 }}
                 onFocus={() => setMostrarSocios(true)}
-                onBlur={() => setMostrarTemas(false)}
+                onBlur={() => setMostrarSocios(false)}
                 placeholder="Ej: DAT-ETSIT-UPM"
                 className={inputStyles}
                 autoComplete="off"
@@ -302,16 +302,18 @@ export default function Login() {
                       s.toLowerCase().includes(busquedaSocios.toLowerCase())
                     ) {
                       acc.push(
-                        <li
-                          key={s}
-                          className="px-3 py-2 cursor-pointer text-sm font-ceet text-gray-700 hover:bg-ceet hover:text-white transition-colors"
-                          onMouseDown={() => {
-                            setBusquedaSocios(s);
-                            setDelegacion(s);
-                            setMostrarSocios(false);
-                          }}
-                        >
-                          {s}
+                        <li key={s}>
+                          <button
+                            type="button"
+                            className="w-full text-left px-3 py-2 cursor-pointer text-sm font-ceet text-gray-700 hover:bg-ceet hover:text-white transition-colors"
+                            onMouseDown={() => {
+                              setBusquedaSocios(s);
+                              delegacion.current = s;
+                              setMostrarSocios(false);
+                            }}
+                          >
+                            {s}
+                          </button>
                         </li>,
                       );
                     }

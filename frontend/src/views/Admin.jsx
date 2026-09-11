@@ -117,8 +117,6 @@ export default function Admin() {
   const delegacion = useRef("");
   const [minutos, setMinutos] = useState(5);
 
-  const [isRunning, setIsRunning] = useState(false);
-
   const baseUrl = import.meta.env.DEV
     ? "http://localhost:8080"
     : "https://api.pideturno.ceet.org.es";
@@ -162,7 +160,6 @@ export default function Admin() {
             type="button"
             onClick={() => {
               socket.emit("darPalabra", turnoActual.id);
-              setIsRunning(!isRunning);
             }}
           >
             Dar la palabra

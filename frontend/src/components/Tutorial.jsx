@@ -1,8 +1,7 @@
 import { driver } from "driver.js";
 import { socket } from "../config/socket";
-import { createContext, useContext, useState } from "react";
-
-export const TutorialContext = createContext();
+import { useState } from "react";
+import { TutorialContext } from "./TutorialContext";
 
 export const TutorialProvider = ({ children }) => {
   const [driverObj] = useState(() => {

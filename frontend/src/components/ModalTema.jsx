@@ -16,7 +16,6 @@ export default function ModalTema({
   isOpen,
   toggleOpen,
   cambiarTema,
-  setDelegacionRef,
   driverObj,
 }) {
   const [busquedaTemas, setBusquedaTemas] = useState("");
@@ -62,7 +61,7 @@ export default function ModalTema({
                     value={tema}
                     onChange={(e) => {
                       setBusquedaTemas(e.target.value);
-                      setDelegacionRef(e.target.value);
+                      setTema(e.target.value);
                       setMostrarTemas(true);
                     }}
                     onFocus={() => setMostrarTemas(true)}
@@ -78,17 +77,18 @@ export default function ModalTema({
                           s.toLowerCase().includes(busquedaTemas.toLowerCase())
                         ) {
                           acc.push(
-                            <li
-                              key={s}
-                              className="px-3 py-2 cursor-pointer text-sm font-ceet text-gray-700 hover:bg-ceet hover:text-white transition-colors"
-                              onMouseDown={() => {
-                                setBusquedaTemas(s);
-                                setTema(s);
-                                cambiarTema(s);
-                                setMostrarTemas(false);
-                              }}
-                            >
-                              {s}
+                            <li key={s}>
+                              <button
+                                type="button"
+                                className="w-full text-left px-3 py-2 cursor-pointer text-sm font-ceet text-gray-700 hover:bg-ceet hover:text-white transition-colors"
+                                onMouseDown={() => {
+                                  setBusquedaTemas(s);
+                                  setTema(s);
+                                  setMostrarTemas(false);
+                                }}
+                              >
+                                {s}
+                              </button>
                             </li>,
                           );
                         }
@@ -116,7 +116,6 @@ export default function ModalTema({
                   type="submit"
                   className={btnPrimarioStyles}
                   onClick={() => {
-                    toggleOpen("tema");
                     setTimeout(() => {
                       driverObj.moveNext();
                     }, 100);
